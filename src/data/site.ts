@@ -1,0 +1,55 @@
+import type { SiteImage } from "@/types/content";
+
+/** Values set to null are not confirmed yet. The site shows a labelled placeholder for them. */
+type ContactDetails = {
+  email: string | null;
+  /** International format, such as "+234 800 000 0000". */
+  phone: string | null;
+  whatsapp: string | null;
+  address: string | null;
+  coverage: string;
+};
+
+export const site = {
+  name: "Lifesound Productions",
+  statement: "Sound that moves. Engineering that delivers.",
+  description:
+    "Professional audio production and sound solutions: mixing and mastering, live sound, multitrack recording and audio systems for clients in Nigeria and internationally.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+};
+
+export const contact: ContactDetails = {
+  email: null,
+  phone: null,
+  whatsapp: null,
+  address: null,
+  coverage: "Serving clients in Nigeria and internationally.",
+};
+
+export const socialLinks: { label: string; url: string | null }[] = [
+  { label: "Instagram", url: null },
+  { label: "YouTube", url: null },
+  { label: "Facebook", url: null },
+];
+
+/** Put photographs in public/images and describe them here to use them. */
+export const siteImages: Record<"hero" | "about" | "founder", SiteImage | null> = {
+  hero: null,
+  about: null,
+  founder: null,
+};
+
+export const mainNavigation = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Our Works", href: "/portfolio" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Contact", href: "/contact" },
+];
+
+export const policyNavigation = [
+  { label: "Terms and Conditions", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Refunds and Cancellations", href: "/refund-policy" },
+];
