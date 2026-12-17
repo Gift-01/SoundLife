@@ -11,7 +11,12 @@ type ButtonLinkProps = React.ComponentProps<typeof Link> &
 export function ButtonLink({ className, variant, ...props }: ButtonLinkProps) {
   return (
     <Link
-      className={cn(buttonVariants({ variant }), "h-12 px-6 text-base", className)}
+      className={cn(
+        buttonVariants({ variant }),
+        "h-12 px-6 text-base",
+        variant === "outline" && "border-foreground/30 bg-transparent hover:border-foreground hover:bg-transparent",
+        className,
+      )}
       {...props}
     />
   );

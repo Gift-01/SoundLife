@@ -14,7 +14,7 @@ export const site = {
   name: "Lifesound Productions",
   statement: "Sound that moves. Engineering that delivers.",
   description:
-    "Professional audio production and sound solutions: mixing and mastering, live sound, multitrack recording and audio systems for clients in Nigeria and internationally.",
+    "Professional audio production, music mixing, mastering, live sound reinforcement, recording and audio systems solutions for artists, churches, organisations and production companies in Nigeria and internationally.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 };
 
@@ -52,4 +52,6 @@ export const policyNavigation = [
   { label: "Terms and Conditions", href: "/terms" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Refunds and Cancellations", href: "/refund-policy" },
+  { label: "Revision Policy", href: "/revision-policy" },
+  { label: "Project Delivery Policy", href: "/delivery-policy" },
 ];

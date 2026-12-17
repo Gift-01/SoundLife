@@ -8,6 +8,21 @@ const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim(
 const isPhone = (value: string) =>
   /^[+\d\s().-]+$/.test(value.trim()) && value.replace(/\D/g, "").length >= 7;
 
+/** Today's date where the visitor is, in the same format as a date input. */
+const today = () => new Date().toLocaleDateString("en-CA");
+
+const splitLines = (value: string) =>
+  value
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+const isWebAddress = (value: string) => {
+  const url = URL.canParse(value) ? new URL(value) : null;
+  return url !== null && ["http:", "https:"].includes(url.protocol) && url.hostname.includes(".");
+};
+
+const PHONE_ERROR = "Enter a phone number with at least 7 digits.";
 const EMAIL_ERROR = "Enter an email address, such as name@example.com.";
 
 export function validateContact(values: ContactValues) {
@@ -43,7 +58,14 @@ export function validateProject(values: BookingValues) {
   if (values.description.trim().length < 20) {
     errors.description = "Describe your project in at least 20 characters.";
   }
-  if (!values.timeline) errors.timeline = "Choose a timeline.";
+  if (values.path === "instant" && !values.preferredDate) {
+    errors.preferredDate = "Choose a preferred completion date.";
+  } else if (values.preferredDate && values.preferredDate < today()) {
+    errors.preferredDate = "Choose a date that has not passed.";
+  }
+  if (!splitLines(values.referenceLinks).every(isWebAddress)) {
+    errors.referenceLinks = "Put one full link on each line, starting with https://.";
+  }
   return errors;
 }
 
@@ -51,7 +73,16 @@ export function validateDetails(values: BookingValues) {
   const errors: FormErrors<BookingValues> = {};
   if (!values.fullName.trim()) errors.fullName = "Enter your full name.";
   if (!isEmail(values.email)) errors.email = EMAIL_ERROR;
-  if (!isPhone(values.phone)) errors.phone = "Enter a phone number with at least 7 digits.";
-  if (!values.location.trim()) errors.location = "Enter your city and country.";
+  if (!isPhone(values.phone)) errors.phone = PHONE_ERROR;
+  if (values.whatsapp.trim() && !isPhone(values.whatsapp)) errors.whatsapp = PHONE_ERROR;
+  if (!values.country.trim()) errors.country = "Enter your country.";
+  return errors;
+}
+
+export function validateReview(values: BookingValues) {
+  const errors: FormErrors<BookingValues> = {};
+  if (values.path === "instant" && !values.hasAcceptedTerms) {
+    errors.hasAcceptedTerms = "Accept the terms to continue.";
+  }
   return errors;
 }

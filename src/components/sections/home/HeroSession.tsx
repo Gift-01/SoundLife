@@ -51,7 +51,7 @@ export function HeroSession() {
   }
 
   return (
-    <div className="border-t bg-background/60">
+    <div className="border-t">
       <audio
         ref={audioRef}
         src="/audio/sample-mix.wav"
@@ -102,11 +102,11 @@ export function HeroSession() {
                 />
                 <Waveform
                   peaks={peaks}
-                  className="absolute inset-y-2 h-[calc(100%-1rem)] w-full text-primary [clip-path:inset(0_calc(100%-var(--position))_0_0)]"
+                  className="absolute inset-y-2 h-[calc(100%-1rem)] w-full text-foreground [clip-path:inset(0_calc(100%-var(--position))_0_0)]"
                 />
               </div>
             ))}
-            <div className="absolute inset-y-0 left-(--position) w-0.5 bg-foreground" />
+            <div className="absolute inset-y-0 left-(--position) w-0.5 bg-primary" />
           </div>
         </div>
       </Container>

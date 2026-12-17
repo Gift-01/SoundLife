@@ -35,19 +35,19 @@ export default function AboutPage() {
               width={1200}
               height={800}
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="mt-8 h-auto w-full rounded-2xl"
+              className="mt-8 h-auto w-full rounded-xl"
             />
           )}
         </div>
       </Section>
 
-      <Section tone="dark" labelledBy="direction-heading">
+      <Section tone="stone" labelledBy="direction-heading">
         <h2 id="direction-heading" className="sr-only">
           Mission, vision and philosophy
         </h2>
         <dl className="grid gap-10 md:grid-cols-3">
           {about.direction.map(({ title, text, isPlaceholder }) => (
-            <div key={title} className="border-t pt-6">
+            <div key={title} className="border-t border-foreground/15 pt-6">
               <dt className="text-display text-2xl">{title}</dt>
               <dd className="mt-4 text-lg text-pretty text-muted-foreground">
                 {isPlaceholder ? <PlaceholderNote>{text}</PlaceholderNote> : text}
@@ -58,7 +58,7 @@ export default function AboutPage() {
       </Section>
 
       <Section labelledBy="founder-heading" className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-        <div className="relative flex aspect-[4/5] max-h-128 items-end overflow-hidden rounded-2xl bg-muted p-6">
+        <div className="relative flex aspect-[4/5] max-h-128 items-end surface-stone overflow-hidden rounded-xl p-6">
           {siteImages.founder ? (
             <Image
               src={siteImages.founder.src}
@@ -81,7 +81,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="muted" labelledBy="capabilities-heading">
+      <Section labelledBy="capabilities-heading">
         <SectionHeading id="capabilities-heading" title="What we can do" />
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {services.map(({ id, title, capabilities }) => (

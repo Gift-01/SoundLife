@@ -11,11 +11,18 @@ export type BookingValues = {
   addOnIds: string[];
   currency: Currency;
   description: string;
-  timeline: string;
+  /** A date such as "2026-05-31", or empty. */
+  preferredDate: string;
+  /** One web address per line. */
+  referenceLinks: string;
+  budget: string;
   fullName: string;
+  organisation: string;
   email: string;
   phone: string;
-  location: string;
+  whatsapp: string;
+  country: string;
+  hasAcceptedTerms: boolean;
 };
 
 export type FormErrors<Values> = Partial<Record<keyof Values, string>>;

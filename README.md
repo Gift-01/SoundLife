@@ -42,17 +42,18 @@ Create these only when they are first needed:
 
 ## Content that still has to be supplied
 
+Mixing and mastering prices, the terms and the refund policy come from the company's own document.
 Anything marked "Placeholder" on the site comes from these files:
 
 | File                       | What to add                                                      |
 | -------------------------- | ---------------------------------------------------------------- |
 | `src/data/site.ts`         | Email, phone, WhatsApp, address, social links, photographs       |
-| `src/data/pricing.ts`      | Prices in NGN and USD, and the final package names               |
+| `src/data/pricing.ts`      | NGN prices, what the add-ons are, non-mixing prices              |
 | `src/data/portfolio.ts`    | Real projects, artwork and audio (files go in `public/audio/`)   |
 | `src/data/about.ts`        | History, mission, vision, founder, clients                       |
 | `src/data/testimonials.ts` | Real quotes, used with permission                                |
-| `src/data/faqs.ts`         | Turnaround, revision and payment answers                         |
-| `src/data/policies.ts`     | Approved legal text; then set `approved: true`                   |
+| `src/data/faqs.ts`         | Answers about the other services                                 |
+| `src/data/policies.ts`     | `includedRevisions`, and the privacy policy text                 |
 
 Before launch, set `NEXT_PUBLIC_SITE_URL` (see `.env.example`).
 
@@ -62,7 +63,7 @@ for this project, so it has no copyright restrictions.
 ## Conventions
 
 - Components: `PascalCase.tsx`. Files in `components/ui/` keep shadcn's `kebab-case.tsx` names.
-- Style with Tailwind utilities and theme tokens (`bg-primary`, not `bg-[#38a9e8]`). Use a CSS
+- Style with Tailwind utilities and theme tokens (`bg-primary`, not `bg-[#b87956]`). Use a CSS
   Module beside the component only for what utilities express poorly.
 - Hooks: `useThing.ts`. Data, lib and type files: `kebab-case.ts`.
 - Use named exports. Next.js route files are the exception: they require default exports.
@@ -90,8 +91,11 @@ To add a component, once a page needs it:
    `tw-animate-css`, which is not installed yet. `no-scrollbar`, `scroll-fade` and `shimmer` come
    from shadcn's stylesheet, so write the equivalent in `globals.css` if a component needs one, as
    was done for Accordion and Slider.
-6. Run lint, typecheck and build, and try it in the browser in both themes before using it widely.
+6. Run lint, typecheck and build, and try it in the browser before using it widely.
 
-Brand colours are set as variables in `src/app/globals.css`; change them there, not in components.
-Adding the `dark` class to `<html>` switches to the dark theme. Text on `primary` is charcoal, and
-`text-primary` should not be used for small text on white: both choices are about contrast.
+The palette is set as variables in `src/app/globals.css`; change it there, not in components. Pages are
+ivory, cards and form fields are white, `surface-stone` marks out a section or panel, and `surface-charcoal` is for the footer. Keep `primary`
+(copper) for main buttons, active and selected states, focus and small accents. Text on it is charcoal,
+and `text-primary` should not be used for small text: both choices are about contrast.
+
+Headings use Sora, through `text-display` or any `h1` to `h3`. Everything else uses DM Sans.

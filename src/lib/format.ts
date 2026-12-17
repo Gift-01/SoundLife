@@ -4,7 +4,7 @@ export function formatMoney(amount: number, currency: Currency) {
   return new Intl.NumberFormat("en-NG", {
     style: "currency",
     currency,
-    currencyDisplay: currency === "USD" ? "code" : "narrowSymbol",
+    currencyDisplay: currency === "USD" ? "symbol" : "narrowSymbol",
     maximumFractionDigits: 2,
     minimumFractionDigits: 0,
   }).format(amount);

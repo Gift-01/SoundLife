@@ -19,13 +19,13 @@ export default function ContactPage() {
       </PageHeader>
       <Section className="grid gap-16 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
         <section aria-labelledby="details-heading">
-          <h2 id="details-heading" className="text-display mb-8 text-3xl">
+          <h2 id="details-heading" className="text-display mb-8 text-2xl sm:text-3xl">
             Contact details
           </h2>
           <ContactDetails />
         </section>
         <section aria-labelledby="message-heading">
-          <h2 id="message-heading" className="text-display mb-8 text-3xl">
+          <h2 id="message-heading" className="text-display mb-8 text-2xl sm:text-3xl">
             Send a message
           </h2>
           <ContactForm />

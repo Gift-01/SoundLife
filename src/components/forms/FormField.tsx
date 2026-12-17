@@ -53,10 +53,10 @@ export function FormField(props: FormFieldProps) {
   );
 }
 
-/** Larger controls than the shadcn/ui defaults, for comfortable touch targets. */
-export const inputSize = "h-12 px-3 text-base md:text-base";
-export const selectSize = "w-full *:[select]:h-12 *:[select]:px-3 *:[select]:text-base";
-export const textareaSize = "min-h-32 px-3 py-3 text-base md:text-base";
+/** Larger than the shadcn/ui defaults for comfortable touch targets, and white on the ivory page. */
+export const inputSize = "h-12 bg-card px-3 text-base md:text-base";
+export const selectSize = "w-full *:[select]:h-12 *:[select]:bg-card *:[select]:px-3 *:[select]:text-base";
+export const textareaSize = "min-h-32 bg-card px-3 py-3 text-base md:text-base";
 
 /** Call after setting errors. Waits for React to render them, then moves focus. */
 export function focusFirstError(form: HTMLFormElement | null) {

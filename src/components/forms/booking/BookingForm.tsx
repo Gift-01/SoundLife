@@ -11,34 +11,58 @@ import { StepList } from "@/components/forms/booking/StepList";
 import { focusFirstError } from "@/components/forms/FormField";
 import { FormSuccess } from "@/components/forms/FormSuccess";
 import { Button } from "@/components/ui/button";
-import { emptySelection, readSelection, type QuoteSelection } from "@/lib/booking-params";
-import { validateDetails, validateProject, validateService } from "@/lib/validation";
-import type { BookingValues, FormErrors } from "@/types/booking";
+import {
+  emptySelection,
+  readPath,
+  readSelection,
+  type QuoteSelection,
+} from "@/lib/booking-params";
+import {
+  validateDetails,
+  validateProject,
+  validateReview,
+  validateService,
+} from "@/lib/validation";
+import type { BookingPath, BookingValues, FormErrors } from "@/types/booking";
 
 const steps = ["Service", "Project", "Your details", "Review"];
-const validators = [validateService, validateProject, validateDetails];
+const validators = [validateService, validateProject, validateDetails, validateReview];
 const REVIEW_STEP = steps.length - 1;
 
-const createValues = (selection: QuoteSelection): BookingValues => ({
+const createValues = (selection: QuoteSelection, path: BookingPath): BookingValues => ({
   ...selection,
-  path: "quotation",
+  path,
   description: "",
-  timeline: "",
+  preferredDate: "",
+  referenceLinks: "",
+  budget: "",
   fullName: "",
+  organisation: "",
   email: "",
   phone: "",
-  location: "",
+  whatsapp: "",
+  country: "",
+  hasAcceptedTerms: false,
 });
 
 /** Starts a fresh form whenever the visitor arrives with a different selection. */
 export function BookingForm() {
   const searchParams = useSearchParams();
-  const selection = readSelection(new URLSearchParams(searchParams.toString()));
-  return <BookingSteps key={searchParams.toString()} initialSelection={selection} />;
+  const address = searchParams.toString();
+  const params = new URLSearchParams(address);
+  return (
+    <BookingSteps
+      key={address}
+      initialSelection={readSelection(params)}
+      initialPath={readPath(params)}
+    />
+  );
 }
 
-function BookingSteps({ initialSelection }: { initialSelection: QuoteSelection }) {
-  const [values, setValues] = useState(() => createValues(initialSelection));
+type BookingStepsProps = { initialSelection: QuoteSelection; initialPath: BookingPath };
+
+function BookingSteps({ initialSelection, initialPath }: BookingStepsProps) {
+  const [values, setValues] = useState(() => createValues(initialSelection, initialPath));
   const [files, setFiles] = useState<File[]>([]);
   const [errors, setErrors] = useState<FormErrors<BookingValues>>({});
   const [step, setStep] = useState(0);
@@ -68,19 +92,19 @@ function BookingSteps({ initialSelection }: { initialSelection: QuoteSelection }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (step === REVIEW_STEP) return setIsComplete(true);
-
     const found = validators[step](values);
     if (Object.keys(found).length > 0) {
       setErrors(found);
       focusFirstError(event.currentTarget);
+    } else if (step === REVIEW_STEP) {
+      setIsComplete(true);
     } else {
       goToStep(step + 1);
     }
   }
 
   function reset() {
-    setValues(createValues(emptySelection));
+    setValues(createValues(emptySelection, "quotation"));
     setFiles([]);
     setStep(0);
     setIsComplete(false);
@@ -89,7 +113,7 @@ function BookingSteps({ initialSelection }: { initialSelection: QuoteSelection }
   if (isComplete) {
     return (
       <FormSuccess
-        title={values.path === "instant" ? "Your booking is complete" : "Your enquiry is complete"}
+        title={values.path === "instant" ? "Booking form finished" : "Enquiry form finished"}
         resetLabel="Start again"
         onReset={reset}
       />
@@ -105,9 +129,9 @@ function BookingSteps({ initialSelection }: { initialSelection: QuoteSelection }
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="text-display mt-10 mb-8 scroll-mt-28 text-3xl outline-none"
+        className="text-display mt-10 mb-8 scroll-mt-28 text-2xl sm:text-3xl outline-none"
       >
-        {step === REVIEW_STEP ? "Check your enquiry" : steps[step]}
+        {step === REVIEW_STEP ? `Check your ${values.path === "instant" ? "booking" : "enquiry"}` : steps[step]}
       </h2>
       {errorCount > 0 && (
         <p
@@ -122,11 +146,12 @@ function BookingSteps({ initialSelection }: { initialSelection: QuoteSelection }
       {step === 0 && <ServiceStep {...stepProps} />}
       {step === 1 && <ProjectStep {...stepProps} files={files} onFilesChange={setFiles} />}
       {step === 2 && <DetailsStep {...stepProps} />}
-      {step === REVIEW_STEP && <ReviewStep values={values} files={files} onEdit={goToStep} />}
+      {step === REVIEW_STEP && <ReviewStep {...stepProps} files={files} onEdit={goToStep} />}
 
       {step === REVIEW_STEP && (
         <p className="mt-8 text-muted-foreground">
-          This form is a demonstration. Finishing it does not send anything.
+          This form is a demonstration. Finishing it does not send anything, take a payment or
+          confirm a booking.
         </p>
       )}
       <div className="mt-10 flex gap-3">

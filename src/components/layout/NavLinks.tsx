@@ -22,8 +22,8 @@ export function NavLinks({ className, linkClassName, onNavigate }: NavLinksProps
               onClick={onNavigate}
               aria-current={isCurrent ? "page" : undefined}
               className={cn(
-                "flex items-center font-medium transition-colors hover:text-primary",
-                isCurrent && "text-primary",
+                "flex items-center font-medium decoration-primary decoration-2 underline-offset-8 hover:underline",
+                isCurrent && "underline",
                 linkClassName,
               )}
             >

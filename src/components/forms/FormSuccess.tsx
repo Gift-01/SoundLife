@@ -16,7 +16,7 @@ export function FormSuccess({ title, onReset, resetLabel }: FormSuccessProps) {
   }, []);
 
   return (
-    <div className="rounded-2xl border p-8">
+    <div className="rounded-xl border bg-card p-8">
       <CircleCheck aria-hidden="true" className="size-10 text-primary" />
       <h2 ref={headingRef} tabIndex={-1} className="mt-5 scroll-mt-40 text-2xl font-semibold outline-none">
         {title}

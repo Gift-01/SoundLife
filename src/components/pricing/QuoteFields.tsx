@@ -7,8 +7,10 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { currencies, getPackage, packages } from "@/data/pricing";
 import { getService, services } from "@/data/services";
 import { getAddOnsFor, type QuoteSelection } from "@/lib/booking-params";
+import { formatMoney } from "@/lib/format";
 import { canBookInstantly, MAX_UNITS } from "@/lib/quote";
 import type { FormErrors } from "@/types/booking";
+import type { Price } from "@/types/pricing";
 
 type QuoteFieldsProps = {
   values: QuoteSelection;
@@ -29,6 +31,11 @@ export function QuoteFields(props: QuoteFieldsProps) {
   );
   const unit = getPackage(values.packageId)?.unit;
   const addOns = getAddOnsFor(values.serviceId);
+
+  function priceLabel(price: Price) {
+    const amount = price[values.currency];
+    return amount === null ? "price on request" : formatMoney(amount, values.currency);
+  }
 
   function toggleAddOn(id: string, isSelected: boolean) {
     const others = values.addOnIds.filter((addOnId) => addOnId !== id);
@@ -107,14 +114,17 @@ export function QuoteFields(props: QuoteFieldsProps) {
         <fieldset>
           <legend className="font-medium">Additional services</legend>
           <div className="mt-1">
-            {addOns.map(({ id, name }) => (
+            {addOns.map(({ id, name, price }) => (
               <label key={id} className="flex min-h-11 cursor-pointer items-center gap-3">
                 <Checkbox
                   className="size-5"
                   checked={values.addOnIds.includes(id)}
                   onCheckedChange={(checked) => toggleAddOn(id, checked)}
                 />
-                {name}
+                <span>
+                  {name}
+                  <span className="text-muted-foreground"> ({priceLabel(price)})</span>
+                </span>
               </label>
             ))}
           </div>

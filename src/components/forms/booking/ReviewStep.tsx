@@ -1,14 +1,16 @@
+import { TermsCheckbox } from "@/components/forms/booking/TermsCheckbox";
 import { PriceBreakdown } from "@/components/pricing/PriceBreakdown";
 import { Button } from "@/components/ui/button";
 import { getPackage } from "@/data/pricing";
 import { getService } from "@/data/services";
 import { getAddOnsFor } from "@/lib/booking-params";
 import { calculateQuote, parseUnits } from "@/lib/quote";
-import type { BookingValues } from "@/types/booking";
+import type { BookingStepProps } from "@/types/booking";
 
-type ReviewStepProps = { values: BookingValues; files: File[]; onEdit: (step: number) => void };
+type ReviewStepProps = BookingStepProps & { files: File[]; onEdit: (step: number) => void };
 
-export function ReviewStep({ values, files, onEdit }: ReviewStepProps) {
+export function ReviewStep({ values, errors, onChange, files, onEdit }: ReviewStepProps) {
+  const isInstant = values.path === "instant";
   const service = getService(values.serviceId);
   const selectedPackage = getPackage(values.packageId);
   const selectedAddOns = getAddOnsFor(values.serviceId).filter(({ id }) =>
@@ -22,7 +24,7 @@ export function ReviewStep({ values, files, onEdit }: ReviewStepProps) {
     {
       title: "Service",
       rows: [
-        ["Enquiry", values.path === "instant" ? "Instant booking" : "Quotation"],
+        ["Type", isInstant ? "Instant booking" : "Quotation"],
         ["Service", service?.title],
         ["Package", selectedPackage?.name ?? "Not sure yet"],
       ],
@@ -31,9 +33,11 @@ export function ReviewStep({ values, files, onEdit }: ReviewStepProps) {
       title: "Project",
       rows: [
         ["Description", values.description],
-        ["Timeline", values.timeline],
+        ["Completion date", values.preferredDate],
+        ...(isInstant ? [] : [["Budget", values.budget]]),
+        ["Reference links", values.referenceLinks],
         ...(service?.acceptsAudio
-          ? [["Audio files", files.map((file) => file.name).join(", ") || "None"]]
+          ? [["Audio files", files.map((file) => file.name).join(", ")]]
           : []),
       ],
     },
@@ -41,9 +45,11 @@ export function ReviewStep({ values, files, onEdit }: ReviewStepProps) {
       title: "Your details",
       rows: [
         ["Full name", values.fullName],
+        ["Artist or organisation", values.organisation],
         ["Email", values.email],
         ["Phone", values.phone],
-        ["Location", values.location],
+        ["WhatsApp", values.whatsapp],
+        ["Country", values.country],
       ],
     },
   ];
@@ -68,7 +74,7 @@ export function ReviewStep({ values, files, onEdit }: ReviewStepProps) {
             {rows.map(([label, value]) => (
               <div key={label} className="grid gap-x-6 sm:grid-cols-[9rem_1fr]">
                 <dt className="text-muted-foreground">{label}</dt>
-                <dd className="min-w-0 break-words whitespace-pre-line">{value}</dd>
+                <dd className="min-w-0 break-words whitespace-pre-line">{value || "Not given"}</dd>
               </div>
             ))}
           </dl>
@@ -79,6 +85,13 @@ export function ReviewStep({ values, files, onEdit }: ReviewStepProps) {
           <h3 className="border-b pb-3 text-lg font-semibold">Price</h3>
           <PriceBreakdown quote={quote} />
         </section>
+      )}
+      {isInstant && (
+        <TermsCheckbox
+          isChecked={values.hasAcceptedTerms}
+          error={errors.hasAcceptedTerms}
+          onChange={(hasAcceptedTerms) => onChange({ hasAcceptedTerms })}
+        />
       )}
     </div>
   );

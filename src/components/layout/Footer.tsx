@@ -5,10 +5,11 @@ import { CopyrightYear } from "@/components/layout/CopyrightYear";
 import { Logo } from "@/components/layout/Logo";
 import { services } from "@/data/services";
 import { contact, mainNavigation, policyNavigation, site, socialLinks } from "@/data/site";
+import { phoneUrl } from "@/lib/contact-links";
 
 const contactLinks = [
   contact.email && { label: contact.email, href: `mailto:${contact.email}` },
-  contact.phone && { label: contact.phone, href: `tel:${contact.phone.replace(/\s/g, "")}` },
+  contact.phone && { label: contact.phone, href: phoneUrl(contact.phone) },
   ...socialLinks.map(({ label, url }) => url && { label, href: url }),
 ].filter((link) => !!link);
 
@@ -34,9 +35,9 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="dark border-t bg-background text-foreground">
-      <Container className="py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_3fr]">
+    <footer className="surface-charcoal">
+      <Container className="pt-20 pb-10 sm:pt-24">
+        <div className="grid gap-14 lg:grid-cols-[1.2fr_3fr] lg:gap-20">
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-muted-foreground">
@@ -52,7 +53,7 @@ export function Footer() {
                     <li key={label}>
                       <Link
                         href={href}
-                        className="block py-2 text-muted-foreground hover:text-foreground"
+                        className="inline-block py-2 text-primary decoration-1 underline-offset-4 hover:underline"
                       >
                         {label}
                       </Link>
@@ -63,7 +64,7 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <p className="mt-14 border-t pt-6 text-sm text-muted-foreground">
+        <p className="mt-20 border-t pt-8 text-sm text-muted-foreground">
           © <CopyrightYear /> {site.name}. All rights reserved.
         </p>
       </Container>

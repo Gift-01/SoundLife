@@ -97,7 +97,7 @@ export function ServiceVisual({ service }: { service: Service }) {
   const Visual = visuals[service.id];
 
   return (
-    <div className="dark relative aspect-[16/10] overflow-hidden rounded-2xl bg-background p-8 text-foreground">
+    <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-muted p-8">
       {service.image ? (
         <Image
           src={service.image.src}

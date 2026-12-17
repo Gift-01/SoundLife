@@ -29,7 +29,7 @@ export function MobileNav() {
       </SheetTrigger>
       <SheetContent
         showCloseButton={false}
-        className="dark bg-background text-foreground data-[side=right]:w-full"
+        className="bg-background data-[side=right]:w-full"
       >
         <SheetHeader className="px-6 pt-6">
           <SheetTitle className="text-lg">Menu</SheetTitle>
@@ -45,7 +45,7 @@ export function MobileNav() {
           <NavLinks
             onNavigate={close}
             className="divide-y"
-            linkClassName="min-h-14 text-2xl font-semibold"
+            linkClassName="min-h-14 text-xl"
           />
         </nav>
         <div className="mt-auto p-6">

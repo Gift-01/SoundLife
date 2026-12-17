@@ -16,7 +16,8 @@ export default function BookingPage() {
   return (
     <>
       <PageHeader title="Book a service">
-        Four short steps. No payment is needed, and you can review everything at the end.
+        Four short steps. This website does not take payments, and you can review everything at the
+        end.
       </PageHeader>
       <Section>
         {/* The form reads the selected package from the address, which is only known in the browser. */}

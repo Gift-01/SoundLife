@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 
 import { AudioPlayer } from "@/components/portfolio/AudioPlayer";
+import { ProjectVideo } from "@/components/portfolio/ProjectVideo";
 import { Waveform } from "@/components/portfolio/Waveform";
 import type { Project } from "@/types/content";
 
@@ -14,11 +15,11 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 type ProjectCardProps = { project: Project; showDetails?: boolean };
 
 export function ProjectCard({ project, showDetails = false }: ProjectCardProps) {
-  const { title, artist, artwork, audio, category, externalLink } = project;
+  const { title, artist, artwork, audio, category, links, youtubeId } = project;
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground">
-      <div className="dark relative aspect-[4/3] bg-background text-foreground">
+    <article className="flex h-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground">
+      <div className="relative aspect-[4/3] bg-muted">
         {artwork ? (
           <Image
             src={artwork.src}
@@ -30,7 +31,7 @@ export function ProjectCard({ project, showDetails = false }: ProjectCardProps) 
         ) : (
           <Waveform
             peaks={project.waveform}
-            className="absolute inset-x-6 top-1/2 h-2/5 w-[calc(100%-3rem)] -translate-y-1/2 text-primary"
+            className="absolute inset-x-6 top-1/2 h-2/5 w-[calc(100%-3rem)] -translate-y-1/2 text-foreground"
           />
         )}
         {project.isPlaceholder && (
@@ -60,18 +61,25 @@ export function ProjectCard({ project, showDetails = false }: ProjectCardProps) 
             )}
           </dl>
         )}
-        {showDetails && externalLink && (
-          <a
-            href={externalLink.url}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4"
-          >
-            {externalLink.label}
-            <ExternalLink aria-hidden="true" className="size-4" />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
+        {showDetails && links.length > 0 && (
+          <ul className="mt-3 flex flex-wrap gap-x-6">
+            {links.map(({ label, url }) => (
+              <li key={url}>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4"
+                >
+                  {label}
+                  <ExternalLink aria-hidden="true" className="size-4" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         )}
+        {showDetails && youtubeId && <ProjectVideo youtubeId={youtubeId} title={title} />}
         {audio && (
           <div className="mt-auto pt-6">
             <AudioPlayer src={audio.src} title={title} durationSeconds={audio.durationSeconds} />

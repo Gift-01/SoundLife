@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ".dark" itself is included so a section can set the theme and use dark: utilities together. */
+/* Keeps the dark: styles inside shadcn/ui components off. The site has one, light, theme. */
 @custom-variant dark (&:is(.dark, .dark *));
 
 /* The Slider component uses these names for Base UI's data-orientation attribute. */
@@ -9,8 +9,8 @@
 
 /* Exposes the theme variables below as Tailwind utilities such as bg-primary. */
 @theme inline {
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -62,60 +62,73 @@
   }
 }
 
-/* Headlines: Archivo at its widest, for an engraved equipment-panel feel. */
+/* Display headings: Sora, set close and calm. Sizes are chosen where it is used. */
 @utility text-display {
-  font-stretch: 125%;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
   text-wrap: balance;
 }
 
-/* Light theme */
-:root {
-  --radius: 0.625rem;
-  --background: #ffffff;
-  --foreground: #101317;
-  --card: #ffffff;
-  --card-foreground: #101317;
-  --popover: #ffffff;
-  --popover-foreground: #101317;
-  --primary: #38a9e8;
-  /* Charcoal, because white on sky blue is too low-contrast to read. */
-  --primary-foreground: #101317;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #101317;
-  --muted: #f4f4f5;
-  --muted-foreground: #63636b;
-  --accent: #f4f4f5;
-  --accent-foreground: #101317;
-  --destructive: #c81e1e;
-  --border: #e4e4e7;
-  /* Darker than --border so that form fields have an outline people can see (3:1). */
-  --input: #8b8b94;
-  --ring: #38a9e8;
+/* Warm stone surface. Small grey text is darkened here so that it stays readable. */
+@utility surface-stone {
+  --muted-foreground: #64625c;
+  background-color: var(--muted);
 }
 
-/* Dark theme: active inside any element with the "dark" class */
-.dark {
-  --background: #101317;
-  --foreground: #fafafa;
-  --card: #1a1d22;
-  --card-foreground: #fafafa;
-  --popover: #1a1d22;
-  --popover-foreground: #fafafa;
-  --primary: #38a9e8;
-  --primary-foreground: #101317;
-  --secondary: #26292e;
-  --secondary-foreground: #fafafa;
-  --muted: #26292e;
-  --muted-foreground: #a1a1aa;
-  --accent: #26292e;
-  --accent-foreground: #fafafa;
-  --destructive: #f87171;
-  --border: rgb(255 255 255 / 10%);
-  --input: rgb(255 255 255 / 15%);
-  --ring: #38a9e8;
+/* Charcoal surface, used by the footer. Everything inside it picks up these colours. */
+@utility surface-charcoal {
+  --background: #20201e;
+  --foreground: #f7f6f2;
+  --muted-foreground: #b8b5ae;
+  --border: rgb(247 246 242 / 14%);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/*
+ * The site's palette.
+ *   Ivory #f7f6f2     page background
+ *   Charcoal #20201e  headings and text
+ *   Copper #b87956    main buttons, active and selected states, focus, small accents
+ *   Stone #e8e5de     borders and secondary surfaces
+ *   White #ffffff     cards and form fields
+ * Copper is too light for small text on ivory (3.3:1), so links are charcoal with a copper underline.
+ */
+:root {
+  --radius: 0.5rem;
+  --background: #f7f6f2;
+  --foreground: #20201e;
+  --card: #ffffff;
+  --card-foreground: #20201e;
+  --popover: #ffffff;
+  --popover-foreground: #20201e;
+  --primary: #b87956;
+  /* Charcoal, because white on copper is too low-contrast to read (3.6:1). */
+  --primary-foreground: #20201e;
+  --secondary: #e8e5de;
+  --secondary-foreground: #20201e;
+  --muted: #e8e5de;
+  /* The palette's #77756f, darkened slightly to reach 4.5:1 on ivory. */
+  --muted-foreground: #72706a;
+  --accent: #e8e5de;
+  --accent-foreground: #20201e;
+  --destructive: #b91c1c;
+  --border: #e8e5de;
+  /* Darker than --border so that form fields have an outline people can see (3:1). */
+  --input: #8f8c85;
+  --ring: #b87956;
+}
+
+/*
+ * Keyboard focus: a copper ring with a thin charcoal edge, so it is visible on every surface, copper
+ * buttons included. Outside @layer so that it applies to every component.
+ */
+:where(a, button, select, [role="checkbox"], [role="radio"]):focus-visible {
+  outline: 1.5px solid var(--foreground);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ring);
 }
 
 @layer base {
@@ -125,6 +138,12 @@
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-tight;
   }
 
   button:not(:disabled) {

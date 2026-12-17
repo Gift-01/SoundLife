@@ -9,7 +9,7 @@ export function PriceBreakdown({ quote }: { quote: Quote }) {
     <div>
       <dl>
         {quote.lines.map(({ label, quantity, unitPrice, amount }) => (
-          <div key={label} className="flex justify-between gap-6 border-b py-4">
+          <div key={label} className="flex justify-between gap-6 border-b border-foreground/15 py-4">
             <dt>
               {label}
               <span className="block text-sm text-muted-foreground tabular-nums">
@@ -26,8 +26,8 @@ export function PriceBreakdown({ quote }: { quote: Quote }) {
       </dl>
       <p className="mt-4 text-sm text-muted-foreground">
         {quote.total === null
-          ? "At least one price in this currency is not published yet, so there is no total. Send your selection as an enquiry to ask for a quotation."
-          : "This is an estimate. The final price depends on the details of your project."}
+          ? "Part of this selection has no set price in this currency. Send it as an enquiry to ask for a quotation."
+          : "This is an estimate. Long songs, replaced files and extra revisions cost more."}
       </p>
     </div>
   );

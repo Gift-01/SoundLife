@@ -8,7 +8,7 @@ const policy = policies.privacy;
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: policy.title, description: policy.summary, path: policy.path }),
-  robots: { index: policy.approved },
+  robots: { index: policy.status === "approved" },
 };
 
 export default function PrivacyPage() {

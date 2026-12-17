@@ -14,7 +14,7 @@ export function Logo() {
         <rect x="15.6" y="1" width="4" height="26" />
         <rect x="22.9" y="9" width="4" height="10" />
       </svg>
-      <span className="text-display text-lg">Lifesound</span>
+      <span className="text-display text-xl">Lifesound</span>
     </Link>
   );
 }

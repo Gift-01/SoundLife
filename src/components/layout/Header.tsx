@@ -6,7 +6,7 @@ import { NavLinks } from "@/components/layout/NavLinks";
 
 export function Header() {
   return (
-    <header className="dark sticky top-0 z-40 border-b bg-background text-foreground">
+    <header className="sticky top-0 z-40 border-b bg-background">
       <Container className="flex h-18 items-center justify-between gap-6">
         <Logo />
         <nav aria-label="Main" className="hidden lg:block">

@@ -1,8 +1,7 @@
 import { AudioFilePicker } from "@/components/forms/AudioFilePicker";
-import { FormField, selectSize, textareaSize } from "@/components/forms/FormField";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { FormField, inputSize, textareaSize } from "@/components/forms/FormField";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { timelines } from "@/data/booking";
 import { getService } from "@/data/services";
 import type { BookingStepProps } from "@/types/booking";
 
@@ -13,12 +12,13 @@ type ProjectStepProps = BookingStepProps & {
 
 export function ProjectStep(props: ProjectStepProps) {
   const { values, errors, onChange, files, onFilesChange } = props;
+  const isInstant = values.path === "instant";
 
   return (
     <div className="grid gap-8">
       <FormField
         label="Project description"
-        hint="For example: the style of music, the event and venue, or the space that needs a system."
+        hint="For example: how many songs and their style, the event and venue, or the space that needs a system."
         error={errors.description}
       >
         {(control) => (
@@ -30,21 +30,53 @@ export function ProjectStep(props: ProjectStepProps) {
           />
         )}
       </FormField>
-      <FormField label="Preferred timeline" error={errors.timeline}>
-        {(control) => (
-          <NativeSelect
-            {...control}
-            className={selectSize}
-            value={values.timeline}
-            onChange={(event) => onChange({ timeline: event.target.value })}
+      <div className="grid gap-8 sm:grid-cols-2">
+        <FormField
+          label="Preferred completion date"
+          hint="We will confirm whether this date is possible."
+          required={isInstant}
+          error={errors.preferredDate}
+        >
+          {(control) => (
+            <Input
+              {...control}
+              type="date"
+              className={inputSize}
+              value={values.preferredDate}
+              onChange={(event) => onChange({ preferredDate: event.target.value })}
+            />
+          )}
+        </FormField>
+        {!isInstant && (
+          <FormField
+            label="Estimated budget"
+            hint="Include the currency: Naira or US Dollars."
+            required={false}
           >
-            <NativeSelectOption value="">Choose a timeline</NativeSelectOption>
-            {timelines.map((timeline) => (
-              <NativeSelectOption key={timeline} value={timeline}>
-                {timeline}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
+            {(control) => (
+              <Input
+                {...control}
+                className={inputSize}
+                value={values.budget}
+                onChange={(event) => onChange({ budget: event.target.value })}
+              />
+            )}
+          </FormField>
+        )}
+      </div>
+      <FormField
+        label="Reference links"
+        hint="Songs, videos or folders that show what you want. Put one link on each line."
+        required={false}
+        error={errors.referenceLinks}
+      >
+        {(control) => (
+          <Textarea
+            {...control}
+            className={textareaSize}
+            value={values.referenceLinks}
+            onChange={(event) => onChange({ referenceLinks: event.target.value })}
+          />
         )}
       </FormField>
       {getService(values.serviceId)?.acceptsAudio && (

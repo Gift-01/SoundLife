@@ -14,9 +14,8 @@ export type Service = {
   capabilities: string[];
   deliverables: string[];
   benefits: string[];
-  /** Shown instead of the drawn visual once a photograph is available. */
+  deliveryTime: string | null;
   image: SiteImage | null;
-  /** Whether the booking form offers audio file selection. */
   acceptsAudio: boolean;
 };
 
@@ -38,11 +37,11 @@ export type Project = {
   /** Drawn as cover artwork until real artwork is supplied. */
   waveform: number[];
   audio: { src: string; durationSeconds: number } | null;
-  externalLink: { label: string; url: string } | null;
-  /** ISO date, such as "2026-03-14". */
+  /** Streaming and social media pages for the project. */
+  links: { label: string; url: string }[];
+  youtubeId: string | null;
   date: string | null;
   featured: boolean;
-  /** Labels the project as sample content. Set to false for real work. */
   isPlaceholder: boolean;
 };
 
@@ -63,11 +62,22 @@ export type Faq = {
   isPlaceholder: boolean;
 };
 
+export type PolicySection = {
+  heading: string;
+  paragraphs?: string[];
+  points?: { label?: string; text: string }[];
+  /** Says what still has to be supplied or confirmed. */
+  note?: string;
+};
+
 export type Policy = {
   path: string;
   title: string;
   summary: string;
-  sections: { heading: string; covers: string }[];
-  /** Set to true once the final text is approved, so search engines may index it. */
-  approved: boolean;
+  sections: PolicySection[];
+  /**
+   * "outline" has no text yet, and "pending" has one detail to confirm.
+   * Search engines may index a policy only when it is "approved".
+   */
+  status: "outline" | "pending" | "approved";
 };

@@ -30,14 +30,14 @@ const reasons = [
 export function WhyChooseUs() {
   return (
     <Section
-      tone="dark"
+      tone="stone"
       labelledBy="why-heading"
       className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20"
     >
       <SectionHeading id="why-heading" title="Why choose Lifesound Productions?" />
       <dl className="grid gap-x-10 sm:grid-cols-2">
         {reasons.map(({ title, text }) => (
-          <div key={title} className="border-t py-6">
+          <div key={title} className="border-t border-foreground/15 py-6">
             <dt className="text-lg font-semibold">{title}</dt>
             <dd className="mt-2 text-pretty text-muted-foreground">{text}</dd>
           </div>

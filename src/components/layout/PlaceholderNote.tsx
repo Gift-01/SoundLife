@@ -5,7 +5,7 @@ export function PlaceholderNote({ className, children, ...props }: React.Compone
   return (
     <p
       className={cn(
-        "rounded-lg border border-dashed border-muted-foreground/60 px-3 py-2 text-sm text-muted-foreground",
+        "rounded-md border border-dashed border-muted-foreground/60 px-3 py-2 text-sm text-muted-foreground",
         className,
       )}
       {...props}

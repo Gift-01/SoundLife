@@ -8,7 +8,7 @@ export function PricingPreview() {
     <Section labelledBy="pricing-heading">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <SectionHeading id="pricing-heading" title="Packages to start from">
-          Pick the closest fit, then adjust it to your project.
+          Mixing and mastering, priced per song.
         </SectionHeading>
         <TextLink href="/pricing">See all pricing</TextLink>
       </div>

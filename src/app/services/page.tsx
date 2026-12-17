@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Services",
   description:
-    "Music mixing and mastering, live sound reinforcement, live multitrack recording, and audio systems consultation and installation.",
+    "Professional audio mixing and mastering, live sound engineering, live multitrack recording, and church and venue sound system consultation in Nigeria.",
   path: "/services",
 });
 

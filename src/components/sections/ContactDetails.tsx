@@ -2,22 +2,21 @@ import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { PlaceholderNote } from "@/components/layout/PlaceholderNote";
 import { contact, socialLinks } from "@/data/site";
-
-const digits = (value: string) => value.replace(/\D/g, "");
+import { phoneUrl, whatsappUrl } from "@/lib/contact-links";
 
 const methods = [
   {
     label: "WhatsApp",
     Icon: MessageCircle,
     value: contact.whatsapp,
-    href: contact.whatsapp && `https://wa.me/${digits(contact.whatsapp)}`,
+    href: contact.whatsapp && whatsappUrl(contact.whatsapp),
     missing: "The WhatsApp number goes here.",
   },
   {
     label: "Phone",
     Icon: Phone,
     value: contact.phone,
-    href: contact.phone && `tel:+${digits(contact.phone)}`,
+    href: contact.phone && phoneUrl(contact.phone),
     missing: "The phone number goes here.",
   },
   {
