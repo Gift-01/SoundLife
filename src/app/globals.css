@@ -1,26 +1,294 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Keeps the dark: styles inside shadcn/ui components off. The site has one, light, theme. */
+@custom-variant dark (&:is(.dark, .dark *));
 
+/* The Slider component uses these names for Base UI's data-orientation attribute. */
+@custom-variant data-horizontal (&[data-orientation="horizontal"]);
+@custom-variant data-vertical (&[data-orientation="vertical"]);
+
+/* Exposes the theme variables below as Tailwind utilities such as bg-primary. */
 @theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --color-copper: var(--copper);
+  --color-grey: var(--grey);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-xs: 0.25rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Accordion open and close, used by components/ui/accordion.tsx */
+@theme {
+  --animate-accordion-down: accordion-down 200ms ease-out;
+  --animate-accordion-up: accordion-up 200ms ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--accordion-panel-height, auto);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--accordion-panel-height, auto);
+    }
+    to {
+      height: 0;
+    }
   }
 }
 
-body {
-  background: var(--background);
+/*
+ * Type scale (docs/homepage-design-spec.md, 2.2). Manrope for headings, Inter for text.
+ * Sizes are fluid between the mobile and desktop values.
+ */
+/* Heading style without a size, used by inner pages that set their own size. */
+@utility text-display {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* The homepage H1. */
+@utility text-hero {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 1.45rem + 3.4vw, 4.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+@utility text-h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+@utility text-h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.3125rem, 1.2rem + 0.35vw, 1.5rem);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+@utility text-h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.125rem, 1.1rem + 0.1vw, 1.1875rem);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+@utility text-lead {
+  font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* Small uppercase label for categories and index numbers. Use sparingly. */
+@utility text-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* Vertical padding of a page section: 72px, 96px from tablet, 120px from desktop. */
+@utility section-y {
+  padding-block: 4.5rem;
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
+  @media (width >= 64rem) {
+    padding-block: 7.5rem;
+  }
+}
+
+/* Soft Stone surface. Secondary text is set to a grey that still reads at 5:1 on stone. */
+@utility surface-stone {
+  --muted-foreground: #5f615a;
+  background-color: var(--muted);
+}
+
+/* Deep Charcoal surface, used by the footer. Everything inside it picks up these colours. */
+@utility surface-charcoal {
+  --background: #252722;
+  --foreground: #f6f5f1;
+  --muted-foreground: #b8b5ad;
+  --primary: #d19a7a;
+  --border: rgb(246 245 241 / 14%);
+  --ring: #d19a7a;
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/*
+ * Rises into place once as it scrolls into view. Browsers without scroll-driven animations,
+ * and visitors who prefer reduced motion, see the content immediately.
+ */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* Hero entrance on load. Pass the delay with [animation-delay:80ms]. */
+@utility enter {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: reveal 400ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+/*
+ * The site's palette (docs/homepage-design-spec.md, 2.1).
+ *   Warm Ivory #f6f5f1     page background
+ *   Soft Stone #e9e6de     alternate section backgrounds
+ *   Muted Copper #b77b59   non-text accents only: playheads, active indicators, focus, rules
+ *   Deep Charcoal #252722  headings and text
+ *   Pure White #ffffff     cards and content surfaces
+ *   Muted Grey #b8b5ad     decorative borders (never text on light surfaces)
+ * Muted Copper is too light behind or as text (3.2:1 on ivory), so buttons and copper text use
+ * Copper Strong #8f5a3c (white text on it is 5.7:1).
+ */
+:root {
+  /*
+   * Content width: 1160px up to a 1600px-wide screen, then growing with the screen to 1320px, so
+   * large monitors are not left with wide empty margins. Paragraphs keep their own measure.
+   */
+  --content-width: clamp(1160px, 72vw, 1320px);
+  --radius: 0.5rem;
+  --background: #f6f5f1;
+  --foreground: #252722;
+  --card: #ffffff;
+  --card-foreground: #252722;
+  --popover: #ffffff;
+  --popover-foreground: #252722;
+  --primary: #8f5a3c;
+  --primary-foreground: #ffffff;
+  --secondary: #e9e6de;
+  --secondary-foreground: #252722;
+  --muted: #e9e6de;
+  --muted-foreground: #5f615a;
+  --accent: #e9e6de;
+  --accent-foreground: #252722;
+  --destructive: #b91c1c;
+  --border: rgb(37 39 34 / 14%);
+  /* Darker than --border so that form fields have an outline people can see (3:1). */
+  --input: #8f8c85;
+  --ring: #b77b59;
+  --copper: #b77b59;
+  --grey: #b8b5ad;
+}
+
+/*
+ * Keyboard focus: a copper ring with a thin charcoal edge, so it is visible on every surface, copper
+ * buttons included. Outside @layer so that it applies to every component.
+ */
+:where(a, button, select, [role="checkbox"], [role="radio"]):focus-visible {
+  outline: 1.5px solid var(--foreground);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    line-height: 1.6;
+
+    /* Body text: 16px on phones and tablets, 17px on desktops. Text with its own size keeps it. */
+    @media (width >= 64rem) {
+      font-size: 1.0625rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight;
+  }
+
+  /* Keeps headings clear of the sticky header when reached by an anchor link. */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+/* The header's bottom hairline fades in over the first 8px of scrolling. */
+@utility header-scrolled {
+  @supports (animation-timeline: scroll()) {
+    animation: header-hairline linear both;
+    animation-timeline: scroll();
+    animation-range: 0 8px;
+  }
+}
+
+@keyframes header-hairline {
+  from {
+    border-bottom-color: transparent;
+  }
 }
