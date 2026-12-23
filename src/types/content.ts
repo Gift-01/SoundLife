@@ -37,7 +37,6 @@ export type Project = {
   /** Drawn as cover artwork until real artwork is supplied. */
   waveform: number[];
   audio: { src: string; durationSeconds: number } | null;
-  /** Streaming and social media pages for the project. */
   links: { label: string; url: string }[];
   youtubeId: string | null;
   date: string | null;

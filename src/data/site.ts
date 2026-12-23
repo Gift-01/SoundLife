@@ -13,6 +13,9 @@ type ContactDetails = {
 export const site = {
   name: "Lifesound Productions",
   statement: "Sound that moves. Engineering that delivers.",
+  /** The short description used in the hero and the footer. */
+  summary:
+    "Professional audio production and sound engineering for music, live events, churches and organisations.",
   description:
     "Professional audio production, music mixing, mastering, live sound reinforcement, recording and audio systems solutions for artists, churches, organisations and production companies in Nigeria and internationally.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
@@ -39,11 +42,14 @@ export const siteImages: Record<"hero" | "about" | "founder", SiteImage | null> 
   founder: null,
 };
 
+/** The main call to action. An enquiry, never a confirmed booking. */
+export const primaryAction = { label: "Start a Project", href: "/booking" };
+
 export const mainNavigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Our Works", href: "/portfolio" },
+  { label: "Our Work", href: "/portfolio" },
   { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];

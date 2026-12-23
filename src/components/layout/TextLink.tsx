@@ -3,11 +3,12 @@ import { ArrowRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
+/** Charcoal text with a copper underline that thickens on hover. */
 export function TextLink({ className, children, ...props }: React.ComponentProps<typeof Link>) {
   return (
     <Link
       className={cn(
-        "group inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-primary decoration-2 underline-offset-[6px] hover:decoration-4",
+        "group inline-flex min-h-11 items-center gap-2 font-medium underline decoration-copper decoration-1 underline-offset-4 transition-[text-decoration-thickness] hover:decoration-2",
         className,
       )}
       {...props}
@@ -15,7 +16,7 @@ export function TextLink({ className, children, ...props }: React.ComponentProps
       {children}
       <ArrowRight
         aria-hidden="true"
-        className="size-4 transition-transform group-hover:translate-x-1"
+        className="size-4 transition-transform duration-200 group-hover:translate-x-1"
       />
     </Link>
   );

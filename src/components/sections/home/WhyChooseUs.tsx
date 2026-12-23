@@ -1,4 +1,4 @@
-import { Section, SectionHeading } from "@/components/layout/Section";
+import { Section } from "@/components/layout/Section";
 
 const reasons = [
   {
@@ -27,22 +27,31 @@ const reasons = [
   },
 ];
 
+/** Editorial list beside a heading that stays in view on desktops. Copy awaits approval. */
 export function WhyChooseUs() {
   return (
-    <Section
-      tone="stone"
-      labelledBy="why-heading"
-      className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20"
-    >
-      <SectionHeading id="why-heading" title="Why choose Lifesound Productions?" />
-      <dl className="grid gap-x-10 sm:grid-cols-2">
-        {reasons.map(({ title, text }) => (
-          <div key={title} className="border-t border-foreground/15 py-6">
-            <dt className="text-lg font-semibold">{title}</dt>
-            <dd className="mt-2 text-pretty text-muted-foreground">{text}</dd>
-          </div>
+    <Section labelledBy="why-heading" className="grid gap-10 lg:grid-cols-12 lg:gap-x-8">
+      <div className="lg:col-span-4">
+        <div className="reveal lg:sticky lg:top-30">
+          <h2 id="why-heading" className="text-h2">
+            Why Choose Lifesound Productions?
+          </h2>
+          <p className="mt-5 text-lead text-muted-foreground">
+            What you can expect on every project, in the studio, on stage or on site.
+          </p>
+        </div>
+      </div>
+      <ol className="grid gap-x-10 md:grid-cols-2 lg:col-span-8">
+        {reasons.map(({ title, text }, index) => (
+          <li key={title} className="reveal border-t py-6 md:py-8">
+            <span aria-hidden="true" className="text-label text-primary">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3 className="mt-3 text-h4">{title}</h3>
+            <p className="mt-2 text-pretty text-muted-foreground">{text}</p>
+          </li>
         ))}
-      </dl>
+      </ol>
     </Section>
   );
 }

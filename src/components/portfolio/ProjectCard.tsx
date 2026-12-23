@@ -18,7 +18,7 @@ export function ProjectCard({ project, showDetails = false }: ProjectCardProps) 
   const { title, artist, artwork, audio, category, links, youtubeId } = project;
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground">
+    <article id={project.id} className="flex h-full flex-col overflow-hidden rounded-lg border bg-card text-card-foreground">
       <div className="relative aspect-[4/3] bg-muted">
         {artwork ? (
           <Image
