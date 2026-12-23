@@ -57,7 +57,6 @@ export type Faq = {
   topic: string;
   question: string;
   answer: string;
-  /** True while the answer depends on a business policy that is not confirmed. */
   isPlaceholder: boolean;
 };
 
@@ -65,7 +64,6 @@ export type PolicySection = {
   heading: string;
   paragraphs?: string[];
   points?: { label?: string; text: string }[];
-  /** Says what still has to be supplied or confirmed. */
   note?: string;
 };
 
@@ -74,9 +72,29 @@ export type Policy = {
   title: string;
   summary: string;
   sections: PolicySection[];
-  /**
-   * "outline" has no text yet, and "pending" has one detail to confirm.
-   * Search engines may index a policy only when it is "approved".
-   */
+
   status: "outline" | "pending" | "approved";
+};
+
+/**
+ * The About page. Every field that needs facts from Lifesound is null or empty until supplied;
+ * the page shows a section only once its content exists.
+ */
+export type AboutContent = {
+  /** One sentence on what the company does. Also used on the homepage. */
+  introduction: string;
+  /** How and why the company started and how it has grown, as short paragraphs. */
+  background: string[];
+  mission: string | null;
+  vision: string | null;
+  philosophy: { statement: string; principles: { title: string; text: string }[] };
+  founder: {
+    name: string;
+    role: string;
+    biography: string[];
+    /** Training, roles, and the consoles, software and systems they work with. */
+    technicalExperience: string[];
+  } | null;
+  /** Only clients who have agreed to be named. */
+  clients: { name: string; url?: string }[];
 };
