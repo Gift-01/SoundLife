@@ -171,28 +171,3 @@ export function getStartingPackage(serviceId: string, currency: Currency) {
     .toSorted((a, b) => (a.price[currency] ?? 0) - (b.price[currency] ?? 0))
     .at(0);
 }
-
-/**
- * Terms for the homepage comparison of the per-song packages, from the Terms and Conditions.
- * null means the supplied documents do not settle it yet, and the site shows "To be confirmed":
- * - Standard Mix waiting period: the Terms say "The Standard Mix and Master Bundle includes a
- *   7-day waiting period", which may or may not include the Standard Mix.
- * - Mix + Master Bundle turnaround after the waiting period is not stated.
- */
-export const homepagePackages: {
-  packageId: string;
-  waitingPeriod: string | null;
-  turnaround: string | null;
-}[] = [
-  { packageId: "standard-mix", waitingPeriod: null, turnaround: "Typically 5 business days per song" },
-  {
-    packageId: "mix-master-bundle",
-    waitingPeriod: "7 days after your files and deposit are received",
-    turnaround: null,
-  },
-  {
-    packageId: "express-mix-bundle",
-    waitingPeriod: "24 hours after your files and deposit are received",
-    turnaround: "2 to 3 working days per song",
-  },
-];

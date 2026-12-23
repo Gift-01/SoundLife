@@ -30,7 +30,8 @@ function startingPrice(serviceId: string) {
   return `From ${formatMoney(amount, defaultCurrency)}${item.unit ? ` per ${item.unit.singular}` : ""}`;
 }
 
-export function ServiceDetail({ service }: { service: Service }) {
+/** children appear after the actions, such as the mix and master comparison for mixing. */
+export function ServiceDetail({ service, children }: { service: Service; children?: React.ReactNode }) {
   const isInstant = hasInstantBooking(service.id);
   const quotationUrl = bookingUrl({ serviceId: service.id });
 
@@ -80,6 +81,7 @@ export function ServiceDetail({ service }: { service: Service }) {
             Enquire
           </ButtonLink>
         </div>
+        {children}
       </div>
     </section>
   );

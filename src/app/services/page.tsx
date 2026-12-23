@@ -1,5 +1,6 @@
 import { Section } from "@/components/layout/Section";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { MixMasterComparison } from "@/components/sections/MixMasterComparison";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ServiceDetail } from "@/components/sections/ServiceDetail";
 import { services } from "@/data/services";
@@ -20,7 +21,9 @@ export default function ServicesPage() {
       </PageHeader>
       <Section className="divide-y">
         {services.map((service) => (
-          <ServiceDetail key={service.id} service={service} />
+          <ServiceDetail key={service.id} service={service}>
+            {service.id === "mixing-mastering" && <MixMasterComparison />}
+          </ServiceDetail>
         ))}
       </Section>
       <FinalCta />

@@ -43,7 +43,7 @@ export const siteImages: Record<"hero" | "about" | "founder", SiteImage | null> 
 };
 
 /** The main call to action. An enquiry, never a confirmed booking. */
-export const primaryAction = { label: "Start a Project", href: "/booking" };
+export const primaryAction = { label: "Book a Service", href: "/booking" };
 
 export const mainNavigation = [
   { label: "Home", href: "/" },

@@ -412,7 +412,7 @@ export function MultitrackVisualiser({ className }: { className?: string }) {
       <figcaption className="mt-4 border-t pt-4 text-[0.9375rem] text-muted-foreground">
         Demonstration audio created for this website, not client work.{" "}
         <a
-          href="#showcase-heading"
+          href="/services#compare-mix-master"
           className="font-medium text-foreground underline decoration-copper underline-offset-4"
         >
           Compare the mix and master

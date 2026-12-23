@@ -33,7 +33,7 @@ function PriceNote({ service }: { service: Service }) {
   );
 }
 
-function ServiceCard({ service, index }: { service: Service; index: number }) {
+function ServiceCard({ service }: { service: Service }) {
   const { enquiryLabel } = serviceMeta[service.id];
   const headingId = `${serviceAnchor(service.id)}-heading`;
 
@@ -51,10 +51,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
         />
       </div>
       <div className="flex flex-1 flex-col p-5 md:p-6 lg:p-8">
-        <p aria-hidden="true" className="text-label text-primary">
-          {String(index + 1).padStart(2, "0")}
-        </p>
-        <h3 id={headingId} className="mt-2 text-h3">
+        <h3 id={headingId} className="text-h3">
           {service.title}
         </h3>
         <p className="mt-3 max-w-[34rem] text-pretty text-muted-foreground">{service.summary}</p>
@@ -89,14 +86,19 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 export function ServicesOverview() {
   return (
     <Section tone="stone" labelledBy="services-heading">
-      <SectionHeading id="services-heading" title="Complete Audio Solutions." layout="split">
-        From studio production to live sound and professional audio installations, we bring
-        clarity, precision and expertise to every project.
+      <SectionHeading
+        id="services-heading"
+        title="Complete Audio Solutions."
+        layout="stacked"
+        action={<TextLink href="/pricing">See full pricing</TextLink>}
+      >
+        Four services, from a single song to a whole building. Find the one that fits, see how it
+        is priced and start an enquiry.
       </SectionHeading>
       <ul className="mt-10 grid gap-4 md:grid-cols-2 md:gap-6 lg:mt-14 lg:gap-8">
-        {services.map((service, index) => (
+        {services.map((service) => (
           <li key={service.id} className="reveal">
-            <ServiceCard service={service} index={index} />
+            <ServiceCard service={service} />
           </li>
         ))}
       </ul>

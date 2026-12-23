@@ -1,9 +1,13 @@
 import { Section } from "@/components/layout/Section";
 
+/**
+ * The six differentiators the PRD lists. Each is tied to something a visitor can check on the
+ * site (deliverables, turnarounds, the revision policy) rather than an unverified claim.
+ */
 const reasons = [
   {
     title: "Professional engineering experience",
-    text: "Studio, stage and installation work handled by people who do it as a profession.",
+    text: "Mixing, live sound, multitrack recording and system installation from one company, so studio and live work can be planned together.",
   },
   {
     title: "Attention to detail",
@@ -11,11 +15,11 @@ const reasons = [
   },
   {
     title: "Quality-focused production",
-    text: "The aim is always a result that holds up wherever it is heard.",
+    text: "Finished songs arrive as a Master Pack: WAV copies for distribution, MP3s and standard stems, ready for release and later use.",
   },
   {
     title: "Reliable project delivery",
-    text: "A clear scope and timeline, so you know what to expect and when.",
+    text: "Mixing packages have published turnarounds. Everything else gets a written quote with its timeline before work starts.",
   },
   {
     title: "Technical expertise",
@@ -23,11 +27,11 @@ const reasons = [
   },
   {
     title: "Client-focused service",
-    text: "Your song, event or building sets the brief. We fit the work around it.",
+    text: "Send MP3 or WAV files with your first enquiry, and ask for changes under a published revision policy.",
   },
 ];
 
-/** Editorial list beside a heading that stays in view on desktops. Copy awaits approval. */
+/** Editorial list beside a heading that stays in view on desktops. */
 export function WhyChooseUs() {
   return (
     <Section labelledBy="why-heading" className="grid gap-10 lg:grid-cols-12 lg:gap-x-8">
@@ -41,17 +45,14 @@ export function WhyChooseUs() {
           </p>
         </div>
       </div>
-      <ol className="grid gap-x-10 md:grid-cols-2 lg:col-span-8">
-        {reasons.map(({ title, text }, index) => (
+      <ul className="grid gap-x-10 md:grid-cols-2 lg:col-span-8">
+        {reasons.map(({ title, text }) => (
           <li key={title} className="reveal border-t py-6 md:py-8">
-            <span aria-hidden="true" className="text-label text-primary">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <h3 className="mt-3 text-h4">{title}</h3>
+            <h3 className="text-h4">{title}</h3>
             <p className="mt-2 text-pretty text-muted-foreground">{text}</p>
           </li>
         ))}
-      </ol>
+      </ul>
     </Section>
   );
 }
