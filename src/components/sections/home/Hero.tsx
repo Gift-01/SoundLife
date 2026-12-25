@@ -45,7 +45,7 @@ export function Hero() {
 
 			<Container className="grid gap-12 pt-32 pb-20 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:pt-36 lg:pb-24">
 				<div>
-					<p className="enter inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-label text-[#e8d2c4] backdrop-blur-sm">
+					<p className="enter inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-label text-[#e8d2c4] backdrop-blur-sm text-xs">
 						<span
 							aria-hidden="true"
 							className="size-1.5 rounded-full bg-copper"
@@ -60,7 +60,7 @@ export function Hero() {
 						<br />
 						Engineering that delivers.
 					</h1>
-					<p className="enter mt-6 max-w-[34rem] text-lead text-pretty text-muted-foreground [animation-delay:160ms] text-xs">
+					<p className="enter mt-6 max-w-[34rem] text-lead text-pretty text-muted-foreground [animation-delay:160ms] text-sm">
 						Mixing and mastering, live sound, live multitrack recording and audio system
 						installation, for artists, churches, event organisers, production companies and
 						organisations.

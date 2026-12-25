@@ -1,13 +1,19 @@
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { ABPlayer } from "@/components/audio/ABPlayer";
 import { Container } from "@/components/layout/Container";
+import { ServiceSampleTile } from "@/components/sections/home/ServiceSampleTile";
 import { ServiceVisual } from "@/components/sections/ServiceVisual";
 import { SAMPLE_DURATION_SECONDS, waveforms } from "@/data/waveforms";
 import { services } from "@/data/services";
 import { homeImage, serviceImageKeys } from "@/lib/home-images";
 
+
+
+const serviceSamples: Record<string, string> = {
+  "mixing-mastering": "/audio/sample-master.wav",
+  "live-sound": "/audio/sample-live-sound.wav",
+  "live-recording": "/audio/sample-live-recording.wav",
+};
 
 export function WorkShowcase() {
   const atmosphere = homeImage("studioAtmosphere");
@@ -17,14 +23,12 @@ export function WorkShowcase() {
       <Container>
         <div className="reveal mx-auto max-w-[40rem] text-center">
           <h2 id="work-heading" className="text-h2">
-            Hear what we do.
+            Our Work
           </h2>
-          <p className="mt-4 text-lead text-pretty text-muted-foreground">
-            Play the demonstration track, then explore the services behind the sound.
-          </p>
+        
         </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:grid-rows-2 lg:gap-5">
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:grid-rows-2 lg:gap-5">
           <div className="reveal-image surface-charcoal relative isolate flex flex-col justify-between gap-8 overflow-hidden rounded-2xl p-6 sm:p-8 md:col-span-2 lg:row-span-2 lg:p-10">
             {atmosphere && (
               <>
@@ -41,14 +45,7 @@ export function WorkShowcase() {
                 />
               </>
             )}
-            <div>
-              <p className="text-label text-[#e8d2c4]">Listen</p>
-              <h3 className="mt-3 text-h3 text-balance">Hear the difference mastering makes.</h3>
-              <p className="mt-3 max-w-[30rem] text-pretty text-muted-foreground">
-                Switch between the mix and the master while it plays. Same song, same moment, a
-                different finish.
-              </p>
-            </div>
+           
             <div className="surface-light overflow-hidden rounded-xl">
               <ABPlayer
                 title="Demonstration track"
@@ -68,31 +65,21 @@ export function WorkShowcase() {
           </div>
 
           {services.map((service) => (
-            <Link
-              key={service.id}
-              href={`/services#${service.id}`}
-              className="reveal-image group relative isolate flex min-h-[260px] overflow-hidden rounded-2xl bg-muted focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none"
-            >
+            <ServiceSampleTile key={service.id} title={service.title} src={serviceSamples[service.id]}>
               <ServiceVisual
                 service={{ ...service, image: service.image ?? homeImage(serviceImageKeys[service.id]) }}
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
                 className="absolute inset-0 -z-10 aspect-auto rounded-none transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="mt-auto w-full bg-gradient-to-t from-[#1b1c18]/95 via-[#1b1c18]/75 to-transparent p-5 pt-16 text-[#f6f5f1]">
-                <div className="flex items-end justify-between gap-3">
-                  <h3 className="text-h4 text-balance">{service.title}</h3>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </div>
-                <p className="grid grid-rows-[1fr] text-[0.9375rem] text-pretty text-[#d6d3cb] transition-[grid-template-rows,opacity] duration-500 [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:grid-rows-[1fr] [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:grid-rows-[1fr] [@media(hover:hover)]:group-focus-visible:opacity-100">
+              <div className="mt-auto w-full bg-gradient-to-t from-[#1b1c18]/95 via-[#1b1c18]/75 to-transparent p-5 pt-16 pr-20 text-[#f6f5f1]">
+                <h3 className="text-h4 text-balance">{service.title}</h3>
+                <p className="grid grid-rows-[1fr] text-[0.9375rem] text-pretty text-[#d6d3cb] transition-[grid-template-rows,opacity] duration-500 [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:grid-rows-[1fr] [@media(hover:hover)]:group-hover:opacity-100">
                   <span className="overflow-hidden">
                     <span className="block pt-2">{service.summary}</span>
                   </span>
                 </p>
               </div>
-            </Link>
+            </ServiceSampleTile>
           ))}
         </div>
       </Container>

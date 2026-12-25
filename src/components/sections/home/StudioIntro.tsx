@@ -1,5 +1,4 @@
 import Image from "next/image";
-
 import { Container } from "@/components/layout/Container";
 import { TextLink } from "@/components/layout/TextLink";
 import { about } from "@/data/about";

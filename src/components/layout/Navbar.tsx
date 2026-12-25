@@ -6,11 +6,8 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { primaryAction } from "@/data/site";
 
-/**
- * Sticky, with a hairline that appears once the page scrolls (header-scrolled in globals.css).
- * On the homepage it floats over the hero instead (HeaderFrame).
- */
-export function Header() {
+
+export function Navbar() {
   return (
     <HeaderFrame>
       <Container className="flex h-16 items-center justify-between gap-6 lg:h-18">
@@ -22,7 +19,7 @@ export function Header() {
           <ButtonLink
             href={primaryAction.href}
             size="sm"
-            className="hidden min-[400px]:inline-flex lg:h-11"
+            className="hidden min-[400px]:inline-flex lg:h-11 rounded-2xl"
           >
             {primaryAction.label}
           </ButtonLink>

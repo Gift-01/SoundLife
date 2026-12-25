@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 
 type NavLinksProps = {
   className?: string;
-  /** "bar" marks the current page with a copper rule under it; "list" with a rule beside it. */
   variant?: "bar" | "list";
   onNavigate?: () => void;
 };
