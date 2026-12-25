@@ -65,10 +65,7 @@
   }
 }
 
-/*
- * Type scale (docs/homepage-design-spec.md, 2.2). Manrope for headings, Inter for text.
- * Sizes are fluid between the mobile and desktop values.
- */
+
 /* Heading style without a size, used by inner pages that set their own size. */
 @utility text-display {
   font-family: var(--font-heading);
@@ -291,4 +288,101 @@
   from {
     border-bottom-color: transparent;
   }
+}
+
+/*
+ * Homepage motion. Everything here is decoration on top of content that is already visible:
+ * browsers without scroll-driven animations, and visitors who prefer reduced motion, see the
+ * final state straight away.
+ */
+
+/* Smooth scrolling for in-page links, such as the hero's "Start a project". */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Over the homepage hero, the header is transparent with light text until the page scrolls. */
+@utility header-overlay {
+  --foreground: #f6f5f1;
+  --muted-foreground: #d6d3cb;
+  --border: transparent;
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+/* An image (or panel) wipes open from the bottom as it scrolls into view. */
+@utility reveal-image {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal-image linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+@keyframes reveal-image {
+  from {
+    clip-path: inset(18% 0 0 0);
+    opacity: 0.4;
+    scale: 1.04;
+  }
+}
+
+/* A slow push-in on a background photograph that eases back out, so it loops without a jump. */
+@utility slow-zoom {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: slow-zoom 28s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes slow-zoom {
+  to {
+    scale: 1.1;
+  }
+}
+
+/* Soft pools of light that drift over a background photograph, or stand in for a missing one. */
+@utility light-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: light-drift 18s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes light-drift {
+  to {
+    translate: 6% -4%;
+    scale: 1.15;
+  }
+}
+
+/* The ticker. The list is rendered twice, so moving by half its width loops seamlessly. */
+@utility marquee {
+  animation: marquee 60s linear infinite;
+  &:hover {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* Restores the light palette inside a charcoal section, such as a card or a form. */
+@utility surface-light {
+  --background: #f6f5f1;
+  --foreground: #252722;
+  --muted-foreground: #5f615a;
+  --primary: #8f5a3c;
+  --primary-foreground: #ffffff;
+  --border: rgb(37 39 34 / 14%);
+  --ring: #b77b59;
+  color: var(--foreground);
 }

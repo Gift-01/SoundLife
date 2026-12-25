@@ -26,8 +26,10 @@ export const services: Service[] = [
       "Vocals stay clear without losing the weight of the music",
       "Songs sound consistent from one speaker to the next",
     ],
-    deliveryTime:
-      "Typically 5 business days per song, or 2 to 3 working days with Express",
+    audience: "Recording artists, musicians, producers and labels with recorded songs to finish.",
+    quoteChecklist: null,
+    // Set by each package in data/pricing.ts.
+    deliveryTime: null,
     image: null,
     acceptsAudio: true,
   },
@@ -50,6 +52,14 @@ export const services: Service[] = [
     benefits: [
       "Speech and vocals the whole room can follow",
       "Performers hear what they need on stage",
+    ],
+    audience: "Churches, event organisers, production companies and organisations running live events.",
+    // A draft for Lifesound to confirm.
+    quoteChecklist: [
+      "The date, start time and length of the event",
+      "The venue and the approximate audience size",
+      "The type of event and who will be performing or speaking",
+      "The sound equipment already available at the venue",
     ],
     deliveryTime: null,
     image: null,
@@ -74,6 +84,14 @@ export const services: Service[] = [
       "Balance can be refined after the event",
       "One performance can become an audio or video release",
     ],
+    audience: "Artists, churches and event organisers who want a live performance captured to mix or release later.",
+    // A draft for Lifesound to confirm.
+    quoteChecklist: [
+      "The date and venue of the performance",
+      "The number of performers, instruments and microphones",
+      "What the recording is for, such as a release, a video or an archive",
+      "Whether you also want the recording mixed afterwards",
+    ],
     deliveryTime: null,
     image: null,
     acceptsAudio: true,
@@ -95,6 +113,14 @@ export const services: Service[] = [
     ],
     deliverables: ["System plan and equipment recommendations", "Configured and tuned system"],
     benefits: ["Money goes to equipment the room needs", "Even coverage for the whole audience"],
+    audience: "Churches, venues, businesses and organisations equipping or improving a building.",
+    // A draft for Lifesound to confirm.
+    quoteChecklist: [
+      "The type of building and how the space is used",
+      "The approximate room size and audience",
+      "Your current equipment and what is not working",
+      "A budget range, if you have one",
+    ],
     deliveryTime: null,
     image: null,
     acceptsAudio: false,

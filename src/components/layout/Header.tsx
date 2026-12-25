@@ -1,14 +1,18 @@
 import { ButtonLink } from "@/components/layout/ButtonLink";
 import { Container } from "@/components/layout/Container";
+import { HeaderFrame } from "@/components/layout/HeaderFrame";
 import { Logo } from "@/components/layout/Logo";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { primaryAction } from "@/data/site";
 
-/** Sticky. The hairline under it appears once the page scrolls (header-scrolled in globals.css). */
+/**
+ * Sticky, with a hairline that appears once the page scrolls (header-scrolled in globals.css).
+ * On the homepage it floats over the hero instead (HeaderFrame).
+ */
 export function Header() {
   return (
-    <header className="header-scrolled sticky top-0 z-40 border-b bg-background">
+    <HeaderFrame>
       <Container className="flex h-16 items-center justify-between gap-6 lg:h-18">
         <Logo />
         <nav aria-label="Main" className="hidden lg:block">
@@ -25,6 +29,6 @@ export function Header() {
           <MobileNav />
         </div>
       </Container>
-    </header>
+    </HeaderFrame>
   );
 }

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 
-import { FinalCta } from "@/components/sections/FinalCta";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { CompanyIntro } from "@/components/sections/home/CompanyIntro";
-import { FeaturedProjects } from "@/components/sections/home/FeaturedProjects";
+import { CapabilityTicker } from "@/components/sections/home/CapabilityTicker";
 import { Hero } from "@/components/sections/home/Hero";
-import { ServicesOverview } from "@/components/sections/home/ServicesOverview";
-import { WhyChooseUs } from "@/components/sections/home/WhyChooseUs";
+import { HomePricing } from "@/components/sections/home/HomePricing";
+import { ProjectEnquiry } from "@/components/sections/home/ProjectEnquiry";
+import { StudioIntro } from "@/components/sections/home/StudioIntro";
+import { WorkShowcase } from "@/components/sections/home/WorkShowcase";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -28,12 +27,11 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation).replace(/</g, "\\u003c") }}
       />
       <Hero />
-      <CompanyIntro />
-      <ServicesOverview />
-      <FeaturedProjects />
-      <WhyChooseUs />
-      <Testimonials />
-      <FinalCta />
+      <CapabilityTicker />
+      <WorkShowcase />
+      <HomePricing />
+      <StudioIntro />
+      <ProjectEnquiry />
     </>
   );
 }
