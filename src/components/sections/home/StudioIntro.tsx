@@ -61,8 +61,8 @@ export function StudioIntro() {
               <p>{introduction}</p>
             )}
           </div>
-          <TextLink href="/about" className="mt-8">
-            More about Lifesound
+          <TextLink href="/services" className="mt-8">
+            Explore the services
           </TextLink>
         </div>
 

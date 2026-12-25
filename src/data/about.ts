@@ -1,15 +1,10 @@
 import type { AboutContent } from "@/types/content";
 
 /**
- * The About page content. Fill in a field once Lifesound has supplied or approved it; its section
- * then appears on the page. Photographs go in siteImages (data/site.ts): "about" sits beside the
- * background and "founder" beside the founder profile.
- *
- * Still needed (shown as placeholders only when running the site locally):
- * - background: when and how the company started, why, and how it has grown.
- * - mission and vision: approved statements.
- * - founder: name, role, a short biography, and technical experience.
- * - clients: names of clients who have agreed to be listed.
+ * What the homepage's "Inside Lifesound" section says about the company. Once founder is filled in
+ * (name, role and a short biography), that section becomes "Meet the engineer", with the portrait
+ * from siteImages.founder in data/site.ts. The background, mission, vision and clients fields are
+ * not shown anywhere at present.
  */
 export const about: AboutContent = {
   introduction:

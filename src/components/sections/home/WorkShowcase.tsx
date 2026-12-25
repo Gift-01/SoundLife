@@ -1,7 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-
 import { ABPlayer } from "@/components/audio/ABPlayer";
 import { Container } from "@/components/layout/Container";
 import { ServiceVisual } from "@/components/sections/ServiceVisual";
@@ -9,12 +8,7 @@ import { SAMPLE_DURATION_SECONDS, waveforms } from "@/data/waveforms";
 import { services } from "@/data/services";
 import { homeImage, serviceImageKeys } from "@/lib/home-images";
 
-/**
- * Laid out like a portfolio grid: one large tile and four smaller ones. There is no client work
- * to show yet, so the large tile holds the demonstration track (labelled as such) and the small
- * tiles are the four services, each with its drawing and genuine description. Swap the tiles for
- * project tiles once real projects are approved for the website.
- */
+
 export function WorkShowcase() {
   const atmosphere = homeImage("studioAtmosphere");
 
@@ -23,10 +17,10 @@ export function WorkShowcase() {
       <Container>
         <div className="reveal mx-auto max-w-[40rem] text-center">
           <h2 id="work-heading" className="text-h2">
-            From a single vocal to a full room.
+            Hear what we do.
           </h2>
           <p className="mt-4 text-lead text-pretty text-muted-foreground">
-            Play the demonstration track, then see what each service covers.
+            Play the demonstration track, then explore the services behind the sound.
           </p>
         </div>
 

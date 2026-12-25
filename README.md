@@ -49,8 +49,8 @@ Anything marked "Placeholder" on the site comes from these files:
 | -------------------------- | ---------------------------------------------------------------- |
 | `src/data/site.ts`         | Email, phone, WhatsApp, address, social links, photographs       |
 | `src/data/pricing.ts`      | NGN prices, what the add-ons are, non-mixing prices              |
-| `src/data/portfolio.ts`    | Real projects, artwork and audio (files go in `public/audio/`)   |
-| `src/data/about.ts`        | History, mission, vision, founder, clients                       |
+| `src/data/portfolio.ts`    | Projects, artwork and audio (not shown on any page at present)   |
+| `src/data/about.ts`        | Homepage company introduction and founder                        |
 | `src/data/testimonials.ts` | Real quotes, used with permission                                |
 | `src/data/faqs.ts`         | Answers about the other services                                 |
 | `src/data/policies.ts`     | `includedRevisions`, and the privacy policy text                 |

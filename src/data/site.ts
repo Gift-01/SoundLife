@@ -47,9 +47,7 @@ export const primaryAction = { label: "Book a Service", href: "/booking" };
 
 export const mainNavigation = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Our Work", href: "/portfolio" },
   { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
