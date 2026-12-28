@@ -30,7 +30,7 @@ export function HomePricing() {
 
       <Section
         id="estimate"
-        tone="stone"
+        tone="silver"
         labelledBy="estimate-heading"
         className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-16"
       >

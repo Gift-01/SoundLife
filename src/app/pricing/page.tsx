@@ -55,7 +55,7 @@ export default function PricingPage() {
         </div>
       </Section>
 
-      <Section tone="stone" labelledBy="packages-heading">
+      <Section tone="silver" labelledBy="packages-heading">
         <SectionHeading id="packages-heading" title="Packages" />
         {packageGroups.map(({ id, title, items, showService }) => (
           <section key={id} aria-labelledby={id} className="mt-12 lg:mt-16">

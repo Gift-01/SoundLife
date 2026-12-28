@@ -19,7 +19,7 @@ export function Navbar() {
           <ButtonLink
             href={primaryAction.href}
             size="sm"
-            className="hidden min-[400px]:inline-flex"
+            className="hidden min-[440px]:inline-flex"
           >
             {primaryAction.label}
           </ButtonLink>

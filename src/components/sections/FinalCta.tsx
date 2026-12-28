@@ -16,7 +16,7 @@ type FinalCtaProps = {
 export function FinalCta({ variant = "full", message }: FinalCtaProps) {
   if (variant === "compact") {
     return (
-      <section aria-labelledby="cta-heading" className="surface-stone">
+      <section aria-labelledby="cta-heading" className="surface-silver">
         <Container className="reveal flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between md:gap-10 md:py-16">
           <h2 id="cta-heading" className="max-w-[36rem] text-h3">
             {message ?? "Have a project in mind? Tell us about it."}
@@ -30,7 +30,7 @@ export function FinalCta({ variant = "full", message }: FinalCtaProps) {
   }
 
   return (
-    <section aria-labelledby="cta-heading" className="surface-stone">
+    <section aria-labelledby="cta-heading" className="surface-silver">
       <Container className="section-y">
         <div className="reveal max-w-[44rem]">
           <h2 id="cta-heading" className="text-h2">

@@ -82,7 +82,7 @@ export function WaveformScrubber({
       {children}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-(--progress) w-0.5 -translate-x-1/2 bg-copper"
+        className="pointer-events-none absolute inset-y-0 left-(--progress) w-0.5 -translate-x-1/2 bg-primary"
       />
     </div>
   );

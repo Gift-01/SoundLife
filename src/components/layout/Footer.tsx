@@ -45,8 +45,8 @@ export function Footer() {
       <Container className="pt-16 pb-8 lg:pt-20">
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-12">
           <div className="col-span-2 md:col-span-1 lg:col-span-4">
-            <Logo />
-            <p className="mt-4 max-w-xs text-[0.9375rem] text-pretty text-muted-foreground">
+            <Logo className="h-12" />
+            <p className="mt-5 max-w-xs text-[0.9375rem] text-pretty text-muted-foreground">
               {site.summary}
             </p>
             {visibleSocialLinks.length > 0 && (

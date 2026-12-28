@@ -67,8 +67,8 @@ export function ServiceSampleTile({ title, src, children }: ServiceSampleTilePro
           />
           <span
             aria-hidden="true"
-            className={`pointer-events-none absolute right-5 bottom-5 z-20 flex size-11 items-center justify-center rounded-full bg-[#f6f5f1] text-[#252722] transition-shadow ${
-              isPlaying ? "ring-2 ring-copper ring-offset-2 ring-offset-ink" : ""
+            className={`pointer-events-none absolute right-5 bottom-5 z-20 flex size-11 items-center justify-center rounded-full bg-off-white text-charcoal transition-shadow ${
+              isPlaying ? "ring-2 ring-primary ring-offset-2 ring-offset-charcoal" : ""
             }`}
           >
             <Icon

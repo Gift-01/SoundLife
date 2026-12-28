@@ -24,7 +24,7 @@ const methods = [
 ];
 
 const linkClass =
-  "inline-flex min-h-11 items-center underline decoration-copper underline-offset-4 hover:decoration-2 sm:min-h-0";
+  "inline-flex min-h-11 items-center underline decoration-primary underline-offset-4 hover:decoration-2 sm:min-h-0";
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (

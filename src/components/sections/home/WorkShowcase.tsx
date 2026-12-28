@@ -18,7 +18,7 @@ export function WorkShowcase() {
   const atmosphere = homeImage("studioAtmosphere");
 
   return (
-    <Section id="work" tone="stone" labelledBy="work-heading">
+    <Section id="work" tone="silver" labelledBy="work-heading">
         <SectionHeading
           id="work-heading"
           title="Our Work"
@@ -38,7 +38,7 @@ export function WorkShowcase() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 -z-10 bg-gradient-to-b from-[#252722]/70 via-[#252722]/40 to-[#252722]/85"
+                  className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/70 via-charcoal/40 to-charcoal/85"
                 />
               </>
             )}
@@ -67,9 +67,9 @@ export function WorkShowcase() {
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
                 className="absolute inset-0 -z-10 aspect-auto rounded-none bg-card transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="mt-auto w-full bg-gradient-to-t from-ink/95 via-ink/75 to-transparent p-5 pt-16 pr-20 text-[#f6f5f1]">
+              <div className="mt-auto w-full bg-gradient-to-t from-charcoal/95 via-charcoal/75 to-transparent p-5 pt-16 pr-20 text-off-white">
                 <h3 className="text-h4 text-balance">{service.title}</h3>
-                <p className="grid grid-rows-[1fr] text-[0.9375rem] text-pretty text-[#d6d3cb] transition-[grid-template-rows,opacity] duration-500 [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:grid-rows-[1fr] [@media(hover:hover)]:group-hover:opacity-100">
+                <p className="grid grid-rows-[1fr] text-[0.9375rem] text-pretty text-silver transition-[grid-template-rows,opacity] duration-500 [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:grid-rows-[1fr] [@media(hover:hover)]:group-hover:opacity-100">
                   <span className="overflow-hidden">
                     <span className="block pt-2">{service.summary}</span>
                   </span>

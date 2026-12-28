@@ -1,8 +1,9 @@
 /** @format */
 
-import { services } from '@/data/services';
+import { clients } from '@/data/clients';
 
-const capabilities = [...new Set(services.flatMap(({ capabilities }) => capabilities))];
+/** An even number, so the half-width loop stays seamless and the strip fills wide screens. */
+const copies = [0, 1, 2, 3];
 
 export function CapabilityTicker() {
 	return (
@@ -18,20 +19,20 @@ export function CapabilityTicker() {
 			</h2>
 			<div className="mt-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
 				<div className="marquee flex w-max ">
-					{[0, 1].map((copy) => (
+					{copies.map((copy) => (
 						<ul
 							key={copy}
-							aria-hidden={copy === 1 ? true : undefined}
+							aria-hidden={copy > 0 ? true : undefined}
 							className="flex shrink-0 items-center"
 						>
-							{capabilities.map((item) => (
+							{clients.map((item) => (
 								<li
 									key={item}
 									className="flex items-center font-heading text-base font-medium tracking-tight whitespace-nowrap text-foreground transition-colors duration-300 "
 								>
 									<span
 										aria-hidden="true"
-										className="size-1.5 shrink-0 rounded-full bg-copper/70"
+										className="size-1.5 shrink-0 rounded-full bg-primary/70"
 									/>
 									<span className="ml-2.5 mr-10">{item}</span>
 								</li>

@@ -39,7 +39,7 @@ export function QuoteCalculator() {
           onChange={(changes) => setSelection((current) => ({ ...current, ...changes }))}
         />
       </form>
-      <div className="surface-stone flex flex-col p-6 sm:p-10">
+      <div className="surface-silver flex flex-col p-6 sm:p-10">
         <h3 className="text-h4">Your estimate</h3>
         <div aria-live="polite" className="mt-4">
           {quote ? (

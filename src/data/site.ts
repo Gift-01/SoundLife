@@ -11,7 +11,7 @@ type ContactDetails = {
 };
 
 export const site = {
-  name: "Lifesound Productions",
+  name: "Lifesound Production",
   statement: "Sound that moves. Engineering that delivers.",
   /** The short description used in the hero and the footer. */
   summary:

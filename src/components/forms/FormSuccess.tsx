@@ -23,7 +23,7 @@ export function FormSuccess({ title, onReset, resetLabel }: FormSuccessProps) {
       </h2>
       <p className="mt-3 max-w-prose text-lg text-pretty">
         This is a demonstration.{" "}
-        <strong>Nothing has been sent to Lifesound Productions</strong>, and your details have not
+        <strong>Nothing has been sent to Lifesound Production</strong>, and your details have not
         left this device.
       </p>
       <Button variant="outline" onClick={onReset} size="cta" className="mt-6">

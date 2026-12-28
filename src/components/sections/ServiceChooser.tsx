@@ -13,7 +13,7 @@ export function ServiceIndex() {
           {services.map(({ id, shortTitle, situation }) => (
             <li key={id}>
               <a href={`#${id}`} className="group block h-full py-7">
-                <span className="block font-heading font-semibold decoration-copper underline-offset-4 group-hover:underline">
+                <span className="block font-heading font-semibold decoration-primary underline-offset-4 group-hover:underline">
                   {shortTitle}
                 </span>
                 <span className="mt-1 block text-[0.9375rem] text-pretty text-muted-foreground">
@@ -44,7 +44,7 @@ export function ServiceJumpLinks() {
           <li key={id}>
             <a
               href={`#${id}`}
-              className="inline-flex h-10 items-center rounded-full border px-4 text-sm font-medium whitespace-nowrap hover:border-copper"
+              className="inline-flex h-10 items-center rounded-full border px-4 text-sm font-medium whitespace-nowrap hover:border-primary"
             >
               {shortTitle}
             </a>

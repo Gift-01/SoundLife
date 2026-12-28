@@ -26,7 +26,7 @@ export function MobileNav() {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger render={<Button variant="ghost" className="size-11 rounded-full lg:hidden" />}>
+      <SheetTrigger render={<Button variant="ghost" className="size-11 rounded-full hover:bg-foreground/10 aria-expanded:bg-foreground/10 lg:hidden" />}>
         <Menu aria-hidden="true" className="size-6" />
         <span className="sr-only">Open menu</span>
       </SheetTrigger>
@@ -55,7 +55,7 @@ export function MobileNav() {
           {(contact.email || contact.whatsapp) && (
             <p className="flex flex-wrap gap-x-6 text-sm">
               {contact.email && (
-                <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center underline decoration-copper underline-offset-4">
+                <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center underline decoration-primary underline-offset-4">
                   {contact.email}
                 </a>
               )}
@@ -64,7 +64,7 @@ export function MobileNav() {
                   href={whatsappUrl(contact.whatsapp)}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center underline decoration-copper underline-offset-4"
+                  className="inline-flex min-h-11 items-center underline decoration-primary underline-offset-4"
                 >
                   WhatsApp<span className="sr-only"> (opens in a new tab)</span>
                 </a>

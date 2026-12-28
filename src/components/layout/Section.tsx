@@ -5,11 +5,11 @@ type SectionProps = {
   children: React.ReactNode;
   className?: string;
   /**
-   * "stone" marks out a section. Alternate it with ivory; never use copper as a background. "ink"
+   * "silver" marks out a section. Alternate it with light; never use cyan as a background. "ink"
    * is the dark closing section of the homepage.
    */
-  tone?: "ivory" | "stone" | "ink";
-  /** A hairline above the section. Needed where two ivory sections meet. */
+  tone?: "light" | "silver" | "ink";
+  /** A hairline above the section. Needed where two light sections meet. */
   divider?: boolean;
   size?: React.ComponentProps<typeof Container>["size"];
   /** The id of the heading that names this section. */
@@ -20,8 +20,8 @@ type SectionProps = {
 export function Section({
   children,
   className,
-  tone = "ivory",
-  divider = tone === "ivory",
+  tone = "light",
+  divider = tone === "light",
   size,
   labelledBy,
   id,
@@ -33,8 +33,8 @@ export function Section({
       className={cn(
         "section-y",
         divider && "border-t",
-        tone === "stone" && "surface-stone",
-        tone === "ink" && "surface-charcoal bg-ink",
+        tone === "silver" && "surface-silver",
+        tone === "ink" && "surface-charcoal",
       )}
     >
       <Container size={size} className={className}>

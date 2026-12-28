@@ -1,20 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
 
-/** Text wordmark. Replace it here when an official logo file is available. */
-export function Logo() {
+import { site } from "@/data/site";
+import { cn } from "@/lib/utils";
+
+/**
+ * The official logo, straight from the supplied file. Its cyan is too light for off-white or white, so
+ * place it on dark surfaces only. Set the size with a height class; the width follows.
+ */
+export function Logo({ className = "h-8 lg:h-10" }: { className?: string }) {
   return (
-    <Link
-      href="/"
-      aria-label="Lifesound Productions, home"
-      className="flex min-h-11 items-center gap-3"
-    >
-      <svg viewBox="0 0 28 28" aria-hidden="true" className="size-7 fill-copper">
-        <rect x="1" y="11" width="4" height="6" />
-        <rect x="8.3" y="5" width="4" height="18" />
-        <rect x="15.6" y="1" width="4" height="26" />
-        <rect x="22.9" y="9" width="4" height="10" />
-      </svg>
-      <span className="font-heading text-xl font-bold tracking-tight">Lifesound</span>
+    <Link href="/" aria-label={`${site.name}, home`} className="inline-flex min-h-11 shrink-0 items-center">
+      <Image
+        src="/images/brand/lifesound-logo.png"
+        alt=""
+        width={228}
+        height={48}
+        loading="eager"
+        className={cn("w-auto max-w-none", className)}
+      />
     </Link>
   );
 }

@@ -33,7 +33,7 @@ const homeImageFiles = {
   },
   studioAtmosphere: {
     file: "lifesound-studio-atmosphere.webp",
-    alt: "A recording studio at night in low amber light",
+    alt: "A recording studio at night in low cyan light",
   },
   /** A real portrait of Lifesound's engineer. Never a generated or stock picture. */
   engineerPortrait: {

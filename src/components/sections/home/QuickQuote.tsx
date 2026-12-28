@@ -15,7 +15,7 @@ const packageOptions = getBookablePackages(SERVICE_ID);
 const addOnOptions = getAddOnsFor(SERVICE_ID).filter(({ price }) => price[defaultCurrency] !== null);
 
 const optionClass =
-  "flex cursor-pointer items-center gap-4 rounded-xl border bg-background px-4 py-3.5 transition-colors duration-200 hover:border-copper has-checked:border-foreground has-checked:bg-card has-focus-visible:ring-3 has-focus-visible:ring-ring/60";
+  "flex cursor-pointer items-center gap-4 rounded-xl border bg-background px-4 py-3.5 transition-colors duration-200 hover:border-primary has-checked:border-foreground has-checked:bg-card has-focus-visible:ring-3 has-focus-visible:ring-ring/60";
 
 /**
  * The homepage estimate: one fixed-price package, any priced add-ons and a number of songs. It uses

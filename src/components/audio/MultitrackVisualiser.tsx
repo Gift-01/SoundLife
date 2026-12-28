@@ -6,6 +6,7 @@ import { PlayButton } from "@/components/audio/PlayButton";
 import { waveforms } from "@/data/waveforms";
 import { claimPlayback } from "@/lib/audio";
 import { formatTime } from "@/lib/format";
+import { palette } from "@/lib/palette";
 import { cn } from "@/lib/utils";
 
 /*
@@ -31,12 +32,12 @@ const IDLE_LOOP_SECONDS = 12;
 const STILL_POSITION = 0.36;
 
 const COLOURS = {
-  played: "rgb(37 39 34 / 0.78)",
-  mixPlayed: "#252722",
-  upcoming: "rgb(37 39 34 / 0.18)",
-  mixBand: "rgb(233 230 222 / 0.6)",
-  divider: "rgb(37 39 34 / 0.1)",
-  playhead: "#b77b59",
+  played: `${palette.charcoal}c7`,
+  mixPlayed: palette.charcoal,
+  upcoming: `${palette.charcoal}2e`,
+  mixBand: `${palette.silver}99`,
+  divider: `${palette.charcoal}1a`,
+  playhead: palette.brandDeep,
 };
 
 type Track = {
@@ -197,7 +198,7 @@ export function MultitrackVisualiser({ className }: { className?: string }) {
               ? COLOURS.mixPlayed
               : COLOURS.played
             : track.isMix && state.status === "idle"
-              ? "rgb(37 39 34 / 0.55)"
+              ? `${palette.charcoal}8c`
               : COLOURS.upcoming;
           ctx.fillRect(x, middle - half, barWidth, half * 2);
         });
@@ -397,7 +398,7 @@ export function MultitrackVisualiser({ className }: { className?: string }) {
                   ref={(element) => {
                     metersRef.current[i] = element;
                   }}
-                  className="absolute inset-0 origin-bottom scale-y-0 bg-copper"
+                  className="absolute inset-0 origin-bottom scale-y-0 bg-primary"
                 />
               </span>
               <span className="text-label">{name}</span>
@@ -413,7 +414,7 @@ export function MultitrackVisualiser({ className }: { className?: string }) {
         Demonstration audio created for this website, not client work.{" "}
         <a
           href="/services#compare-mix-master"
-          className="font-medium text-foreground underline decoration-copper underline-offset-4"
+          className="font-medium text-foreground underline decoration-primary underline-offset-4"
         >
           Compare the mix and master
         </a>

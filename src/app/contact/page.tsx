@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: "Contact Lifesound Productions about mixing, live sound, recording or audio systems.",
+  description: "Contact Lifesound Production about mixing, live sound, recording or audio systems.",
   path: "/contact",
 });
 

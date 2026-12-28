@@ -6,7 +6,7 @@ import type { Service, ServiceId } from "@/types/content";
 
 /*
  * Technical drawings that stand in for service photographs. They share one system: a 320×200
- * plan on a faint 20px grid, charcoal for equipment and structure, and copper for the single
+ * plan on a faint 20px grid, charcoal for equipment and structure, and cyan for the single
  * thing that matters in each (the master fader, the signal path, the armed track, the coverage).
  */
 
@@ -26,7 +26,7 @@ function Plan({ label, children }: { label: string; children: React.ReactNode })
 
 const channelLevels = [62, 44, 70, 35, 55, 78, 48];
 
-/** A console's channel faders, with the master fader in copper. */
+/** A console's channel faders, with the master fader in cyan. */
 function MixingConsole() {
   return (
     <Plan label="Drawing of mixing console faders">
@@ -42,7 +42,7 @@ function MixingConsole() {
       })}
       <path d="M266 30V174" className="stroke-foreground/30" strokeDasharray="3 4" />
       <path d="M290 34V170" className="stroke-foreground/20" strokeWidth="3" />
-      <rect x="279" y="60" width="22" height="14" rx="2" className="fill-copper" />
+      <rect x="279" y="60" width="22" height="14" rx="2" className="fill-primary" />
       <text x="290" y="190" textAnchor="middle" className="fill-foreground/60 text-[10px] font-semibold tracking-widest">
         MASTER
       </text>
@@ -72,7 +72,7 @@ function StagePlan() {
       {audienceDots.map(([x, y]) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r="2" className="fill-foreground/25" />
       ))}
-      <path d="M160 80V158" className="stroke-copper" strokeWidth="3" />
+      <path d="M160 80V158" className="stroke-primary" strokeWidth="3" />
       <rect x="132" y="158" width="56" height="26" rx="2" className="fill-foreground" />
     </Plan>
   );
@@ -87,7 +87,7 @@ const lanes = [
 ];
 const ARMED_LANE = 2;
 
-/** Recorded tracks as separate lanes, one armed for recording in copper. */
+/** Recorded tracks as separate lanes, one armed for recording in cyan. */
 function TrackLanes() {
   return (
     <Plan label="Drawing of separate recorded tracks">
@@ -97,7 +97,7 @@ function TrackLanes() {
         return (
           <g key={lane}>
             <rect x="14" y={y} width="38" height="24" rx="2" className="fill-foreground/10" />
-            <circle cx="33" cy={y + 12} r="5" className={isArmed ? "fill-copper" : "fill-foreground/30"} />
+            <circle cx="33" cy={y + 12} r="5" className={isArmed ? "fill-primary" : "fill-foreground/30"} />
             {clips.map(([start, end]) => (
               <g key={start}>
                 <rect
@@ -106,10 +106,10 @@ function TrackLanes() {
                   width={end - start}
                   height="24"
                   rx="3"
-                  className={isArmed ? "fill-copper/15 stroke-copper" : "fill-foreground/[0.07] stroke-foreground/40"}
+                  className={isArmed ? "fill-primary/15 stroke-primary" : "fill-foreground/[0.07] stroke-foreground/40"}
                   strokeWidth="1.5"
                 />
-                <path d={`M${start + 6} ${y + 12}H${end - 6}`} className={isArmed ? "stroke-copper" : "stroke-foreground/30"} />
+                <path d={`M${start + 6} ${y + 12}H${end - 6}`} className={isArmed ? "stroke-primary" : "stroke-foreground/30"} />
               </g>
             ))}
           </g>
@@ -147,7 +147,7 @@ function CoveragePlan() {
             <path
               key={radius}
               d={`M${x - radius * 0.8} ${24 + radius * 0.6}A${radius} ${radius} 0 0 0 ${x + radius * 0.8} ${24 + radius * 0.6}`}
-              className="stroke-copper"
+              className="stroke-primary"
               strokeWidth="2.5"
               opacity={1 - index * 0.22}
             />
