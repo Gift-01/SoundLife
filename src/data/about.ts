@@ -1,14 +1,20 @@
 import type { AboutContent } from "@/types/content";
 
 /**
- * What the homepage's "Inside Lifesound" section says about the company. Once founder is filled in
- * (name, role and a short biography), that section becomes "Meet the engineer", with the portrait
- * from siteImages.founder in data/site.ts. The background, mission, vision and clients fields are
- * not shown anywhere at present.
+ * What the homepage says about the company: introduction and facts in "Inside Lifesound", and
+ * philosophy and founder in "Meet the Engineer". That section always shows; fill in founder (name,
+ * role and a short biography) and add the portrait (lib/home-images.ts) to complete it. The
+ * background, mission, vision and clients fields are not shown anywhere at present.
  */
 export const about: AboutContent = {
   introduction:
     "We mix and master music, engineer live events, record performances in multitrack, and help organisations plan and set up their sound systems. Our clients include the people on stage, the people behind the desk and the people responsible for the building.",
+  facts: [
+    { label: "Where we work", text: "With clients in Nigeria and internationally." },
+    { label: "Turnaround", text: "Typically 5 business days per song for a standard mix or master." },
+    { label: "What you receive", text: "WAV and MP3 copies, with standard stems." },
+    { label: "Before we start", text: "A written quote. Nothing is booked until you approve it." },
+  ],
   background: [],
   mission: null,
   vision: null,
@@ -34,6 +40,15 @@ export const about: AboutContent = {
       },
     ],
   },
-  founder: null,
+  // TODO: placeholder text. Replace the name, role and biography before launch.
+  founder: {
+    name: "Engineer Name",
+    role: "Founder and Lead Engineer",
+    biography: [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.",
+    ],
+    technicalExperience: [],
+  },
   clients: [],
 };

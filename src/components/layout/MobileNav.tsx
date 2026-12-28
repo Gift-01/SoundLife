@@ -26,7 +26,7 @@ export function MobileNav() {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger render={<Button variant="ghost" className="size-11 rounded-xs lg:hidden" />}>
+      <SheetTrigger render={<Button variant="ghost" className="size-11 rounded-full lg:hidden" />}>
         <Menu aria-hidden="true" className="size-6" />
         <span className="sr-only">Open menu</span>
       </SheetTrigger>
@@ -36,7 +36,7 @@ export function MobileNav() {
           <SheetDescription className="sr-only">Main website pages</SheetDescription>
         </SheetHeader>
         <SheetClose
-          render={<Button variant="ghost" className="absolute top-2.5 right-4 size-11 rounded-xs" />}
+          render={<Button variant="ghost" className="absolute top-2.5 right-4 size-11 rounded-full" />}
         >
           <X aria-hidden="true" className="size-6" />
           <span className="sr-only">Close menu</span>
@@ -48,7 +48,7 @@ export function MobileNav() {
           <Link
             href={primaryAction.href}
             onClick={close}
-            className={cn(buttonVariants(), "h-12 w-full rounded-xs text-[0.9375rem]")}
+            className={cn(buttonVariants({ size: "cta" }), "w-full")}
           >
             {primaryAction.label}
           </Link>

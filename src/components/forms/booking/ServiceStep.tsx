@@ -41,7 +41,7 @@ export function ServiceStep({ values, errors, onChange }: BookingStepProps) {
         {paths.map(({ value, title, text, isDisabled }) => (
           <label
             key={value}
-            className="flex gap-3 rounded-lg border bg-card p-5 not-has-data-disabled:cursor-pointer has-data-checked:border-primary has-data-disabled:bg-transparent"
+            className="flex gap-3 rounded-xl border bg-card p-5 not-has-data-disabled:cursor-pointer has-data-checked:border-primary has-data-disabled:bg-transparent"
           >
             <RadioGroupItem value={value} disabled={isDisabled} className="mt-1" />
             <span>

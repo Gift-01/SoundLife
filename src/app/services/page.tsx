@@ -1,8 +1,8 @@
-import { Section } from "@/components/layout/Section";
+import { Container } from "@/components/layout/Container";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { MixMasterComparison } from "@/components/sections/MixMasterComparison";
 import { PageHeader } from "@/components/sections/PageHeader";
-import { ServiceChooser, ServiceJumpLinks } from "@/components/sections/ServiceChooser";
+import { ServiceIndex, ServiceJumpLinks } from "@/components/sections/ServiceChooser";
 import { ServiceDetail } from "@/components/sections/ServiceDetail";
 import { services } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
@@ -20,19 +20,17 @@ export default function ServicesPage() {
       <PageHeader title="Find the right service for your project.">
         What each service includes, what you receive, how it is priced and how to start.
       </PageHeader>
-      <Section className="grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-12">
-        <ServiceChooser className="lg:col-span-4 xl:col-span-3" />
-        <div className="min-w-0 lg:col-span-8 xl:col-span-9">
-          <ServiceJumpLinks />
-          <div className="mt-10 divide-y lg:mt-0">
-            {services.map((service) => (
-              <ServiceDetail key={service.id} service={service}>
-                {service.id === "mixing-mastering" && <MixMasterComparison />}
-              </ServiceDetail>
-            ))}
-          </div>
-        </div>
-      </Section>
+      <ServiceIndex />
+      <div className="lg:border-t">
+        <ServiceJumpLinks />
+        <Container className="divide-y pb-(--space-section)">
+          {services.map((service, index) => (
+            <ServiceDetail key={service.id} service={service} number={index + 1}>
+              {service.id === "mixing-mastering" && <MixMasterComparison />}
+            </ServiceDetail>
+          ))}
+        </Container>
+      </div>
       <FinalCta variant="compact" message="Not sure which service fits? Tell us about your project." />
     </>
   );

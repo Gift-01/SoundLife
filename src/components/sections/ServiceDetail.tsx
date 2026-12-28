@@ -1,5 +1,3 @@
-import { Check } from "lucide-react";
-
 import { ButtonLink } from "@/components/layout/ButtonLink";
 import { TextLink } from "@/components/layout/TextLink";
 import { ServiceVisual } from "@/components/sections/ServiceVisual";
@@ -15,16 +13,13 @@ const quoteSubject: Record<ServiceId, string> = {
   "audio-systems": "space",
 };
 
-function CheckList({ title, items }: { title: string; items: string[] }) {
+function List({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
       <h3 className="text-h4">{title}</h3>
-      <ul className="mt-4 grid gap-2.5">
+      <ul className="mt-3 grid gap-2 text-muted-foreground">
         {items.map((item) => (
-          <li key={item} className="flex gap-3">
-            <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" />
-            {item}
-          </li>
+          <li key={item}>{item}</li>
         ))}
       </ul>
     </div>
@@ -33,155 +28,141 @@ function CheckList({ title, items }: { title: string; items: string[] }) {
 
 /** Fixed-price packages with their price and timing. Full terms stay on the pricing page. */
 function PackageList({ service }: { service: Service }) {
-  const items = getBookablePackages(service.id);
   return (
-    <div className="mt-8">
-      <h3 className="text-label text-muted-foreground">Packages</h3>
-      <ul className="mt-3 border-t">
-        {items.map((item) => (
-          <li
-            key={item.id}
-            className="grid gap-1 border-b py-4 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6"
-          >
-            <div>
-              <p className="font-medium">{item.name}</p>
-              <p className="text-[0.9375rem] text-muted-foreground">
-                {[item.description, ...item.includes].join(" · ")}
-              </p>
-            </div>
-            <p className="font-heading font-bold tabular-nums sm:text-right">
-              {formatPackagePrice(item)}
+    <div>
+      <h3 className="text-h4">Packages</h3>
+      <ul className="mt-3 divide-y">
+        {getBookablePackages(service.id).map((item) => (
+          <li key={item.id} className="grid gap-1 py-4 sm:grid-cols-[1fr_auto] sm:gap-x-8">
+            <p className="font-medium">{item.name}</p>
+            <p className="font-medium tabular-nums sm:text-right">{formatPackagePrice(item)}</p>
+            <p className="text-[0.9375rem] text-pretty text-muted-foreground sm:col-span-2 sm:max-w-[34rem]">
+              {item.description} {item.includes.join(". ")}.
             </p>
           </li>
         ))}
       </ul>
-      <TextLink href="/pricing" className="mt-4">
+      <TextLink href="/pricing" className="mt-2">
         Full pricing and terms
       </TextLink>
     </div>
   );
 }
 
+type ServiceDetailProps = {
+  service: Service;
+  /** The service's place in the catalogue, starting at 1. */
+  number: number;
+  /** A demonstration, such as the mix and master comparison. */
+  children?: React.ReactNode;
+};
+
 /**
- * One service: what it is, how it is priced and timed, who it is for, how to start, then the
- * detail. Fixed-price services can be booked at once; the others start with a quote request,
- * and the labels say so. children appear at the end, such as the mix and master comparison.
+ * One entry of the service catalogue. Every service has the same layout: the picture and the key
+ * facts on the left; on the right the name and description, what it includes and delivers, its
+ * packages (or what to prepare for a quote), and how to start. A demonstration, where there is
+ * one, runs across the full width below.
  */
-export function ServiceDetail({ service, children }: { service: Service; children?: React.ReactNode }) {
+export function ServiceDetail({ service, number, children }: ServiceDetailProps) {
   const price = getPriceSummary(service.id);
   const isFixed = price.kind === "fixed";
   const unit = getBookablePackages(service.id).at(0)?.unit?.singular;
   const headingId = `${service.id}-heading`;
 
   const facts = [
+    { label: "Who it's for", value: service.audience },
     { label: "Pricing", value: isFixed ? `Fixed price per ${unit ?? "package"}` : price.note },
     {
       label: "Delivery",
       value: isFixed ? "Set by each package" : (service.deliveryTime ?? "Agreed for each project"),
     },
-    { label: "Who it's for", value: service.audience },
+    ...(service.benefits.length > 0
+      ? [{ label: "Why it helps", value: `${service.benefits.join(". ")}.` }]
+      : []),
   ];
 
   return (
     <section
       id={service.id}
       aria-labelledby={headingId}
-      className="scroll-mt-32 py-14 first:pt-0 last:pb-0 md:py-18 lg:scroll-mt-28"
+      className="grid grid-cols-1 scroll-mt-32 gap-y-10 py-16 last:pb-0 md:py-20 lg:scroll-mt-18 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:py-24"
     >
-      <div className="grid gap-6 md:grid-cols-5 md:gap-8 md:items-center">
+      <div className="lg:col-span-7 lg:col-start-6">
+        <p className="text-label text-primary tabular-nums">{String(number).padStart(2, "0")}</p>
+        <h2 id={headingId} className="mt-3 text-h2">
+          {service.title}
+        </h2>
+        <p className="mt-5 max-w-[40rem] text-lead text-muted-foreground">{service.description}</p>
+      </div>
+
+      <div className="lg:sticky lg:top-26 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start">
         <ServiceVisual
           service={service}
-          sizes="(min-width: 768px) 30vw, 100vw"
-          className="aspect-[2/1] md:col-span-2 md:aspect-[16/10]"
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          className="aspect-[3/2]"
         />
-        <div className="md:col-span-3">
-          <h2 id={headingId} className="text-h2">
-            {service.title}
-          </h2>
-          <p className="mt-4 text-lead text-pretty text-muted-foreground">{service.description}</p>
-        </div>
+        <dl className="mt-6 divide-y">
+          {facts.map(({ label, value }) => (
+            <div key={label} className="grid grid-cols-[7rem_1fr] gap-4 py-3.5 text-[0.9375rem]">
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd className="text-pretty">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
-      <dl className="mt-8 grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-3">
-        {facts.map(({ label, value }) => (
-          <div key={label} className="bg-card p-4 md:p-5">
-            <dt className="text-sm text-muted-foreground">{label}</dt>
-            <dd className="mt-1 font-medium text-pretty">{value}</dd>
-          </div>
-        ))}
-      </dl>
-
-      {isFixed && <PackageList service={service} />}
-
-      <div className="mt-8">
-        <div className="flex flex-col gap-3 sm:flex-row">
-          {isFixed ? (
-            <>
-              <ButtonLink
-                href={bookingUrl({ serviceId: service.id }, "instant")}
-                aria-label={`Book a package: ${service.title}`}
-              >
-                Book a package
-              </ButtonLink>
-              <ButtonLink
-                href={bookingUrl({ serviceId: service.id })}
-                variant="outline"
-                aria-label={`Ask about your project: ${service.title}`}
-              >
-                Ask about your project
-              </ButtonLink>
-            </>
-          ) : (
-            <>
-              <ButtonLink
-                href={bookingUrl({ serviceId: service.id })}
-                aria-label={`Request a quote: ${service.title}`}
-              >
-                Request a quote
-              </ButtonLink>
-              <ButtonLink href="/contact" variant="outline">
-                Ask a question
-              </ButtonLink>
-            </>
-          )}
+      <div className="grid content-start gap-10 lg:col-span-7 lg:col-start-6">
+        <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+          <List title="What it includes" items={service.capabilities} />
+          <List title="What you receive" items={service.deliverables} />
         </div>
-        <p className="mt-3 max-w-[40rem] text-[0.9375rem] text-pretty text-muted-foreground">
-          {isFixed
-            ? "Book a package at its published price, or send your files and details for a quote."
-            : `Tell us about your ${quoteSubject[service.id]}. We reply with a written quote; nothing is booked until you approve it.`}
-        </p>
-      </div>
 
-      <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-12">
-        <CheckList title="What it includes" items={service.capabilities} />
+        {isFixed && <PackageList service={service} />}
+        {service.quoteChecklist && (
+          <List title="What to have ready for a quote" items={service.quoteChecklist} />
+        )}
+
         <div>
-          <CheckList title="What you receive" items={service.deliverables} />
-          {service.benefits.length > 0 && (
-            <p className="mt-6 border-t pt-4 text-pretty text-muted-foreground">
-              <span className="font-medium text-foreground">Why it helps: </span>
-              {service.benefits.join(". ")}.
-            </p>
-          )}
+          <div className="flex flex-col gap-3 sm:flex-row">
+            {isFixed ? (
+              <>
+                <ButtonLink
+                  href={bookingUrl({ serviceId: service.id }, "instant")}
+                  aria-label={`Book a package: ${service.title}`}
+                >
+                  Book a package
+                </ButtonLink>
+                <ButtonLink
+                  href={bookingUrl({ serviceId: service.id })}
+                  variant="outline"
+                  aria-label={`Ask about your project: ${service.title}`}
+                >
+                  Ask about your project
+                </ButtonLink>
+              </>
+            ) : (
+              <>
+                <ButtonLink
+                  href={bookingUrl({ serviceId: service.id })}
+                  aria-label={`Request a quote: ${service.title}`}
+                >
+                  Request a quote
+                </ButtonLink>
+                <ButtonLink href="/contact" variant="outline">
+                  Ask a question
+                </ButtonLink>
+              </>
+            )}
+          </div>
+          <p className="mt-4 max-w-[36rem] text-[0.9375rem] text-pretty text-muted-foreground">
+            {isFixed
+              ? "Book a package at its published price, or send your files and details for a quote."
+              : `Tell us about your ${quoteSubject[service.id]}. We reply with a written quote; nothing is booked until you approve it.`}
+          </p>
         </div>
       </div>
 
-      {service.quoteChecklist && (
-        <div className="mt-10 rounded-lg bg-muted/60 p-5 md:p-6">
-          <h3 className="text-h4">What to have ready for a quote</h3>
-          <ul className="mt-3 grid gap-x-8 gap-y-1.5 text-muted-foreground sm:grid-cols-2">
-            {service.quoteChecklist.map((item) => (
-              <li key={item} className="flex gap-2">
-                <span aria-hidden="true" className="text-copper">
-                  –
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {children}
+      {children && <div className="lg:col-span-12">{children}</div>}
     </section>
   );
 }

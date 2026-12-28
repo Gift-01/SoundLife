@@ -2,7 +2,7 @@
 
 No image or video generator is connected to this project, so these images have to be generated
 elsewhere (ChatGPT, Gemini, Midjourney or similar) and saved into `public/images/home/` with the
-exact filenames below. The homepage checks for each file when it is built: a file that is present
+exact filenames below. The site checks for each file when it is built: a file that is present
 appears in its place, and one that is missing leaves that place as it is today (the drawings and
 the moving-light hero). No code change is needed to add them.
 
@@ -30,7 +30,10 @@ replaced picture is not hidden by the old one. Reload the page, or rebuild for p
 | 4 | `lifesound-audio-engineering.webp` | 1600 × 1200 (4:3) | Work grid: Live Sound Reinforcement tile |
 | 5 | `lifesound-studio-equipment.webp` | 1600 × 1200 (4:3) | Work grid: Audio Systems tile |
 | 6 | `lifesound-studio-atmosphere.webp` | 2400 × 1350 (16:9) | Behind the dark "Hear the difference" tile |
-| 7 | `lifesound-production-process.webp` | 1600 × 1200 (4:3) | "Inside Lifesound" section, beside the text |
+| 7 | `lifesound-production-process.webp` | 1600 × 1200 (4:3) | "Inside Lifesound" section, under the text |
+| 8 | `lifesound-engineer-portrait.webp` | 1200 × 1500 (4:5) | "Meet the Engineer" section. A real photograph, never generated |
+
+Images 2 to 5 also illustrate the same services on the Services page.
 
 No videos: images 1 and 6 loop with a slow CSS push-in, and image 1 also has a drifting warm
 light, so no MP4 is needed. Both stay still for visitors who prefer reduced motion. Add real footage

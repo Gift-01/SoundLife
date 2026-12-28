@@ -104,7 +104,7 @@ export function ABPlayer({ title, versions, durationSeconds, notice }: ABPlayerP
   });
 
   return (
-    <div role="group" aria-label={`Audio comparison: ${title}`} className="rounded-lg bg-card p-5 sm:p-8">
+    <div role="group" aria-label={`Audio comparison: ${title}`} className="rounded-2xl bg-card p-5 sm:p-8">
       {versions.map((version, index) => (
         <audio
           key={version.id}
@@ -122,7 +122,7 @@ export function ABPlayer({ title, versions, durationSeconds, notice }: ABPlayerP
         <div>
           <p className="text-h4">{title}</p>
           {notice && (
-            <Badge variant="outline" className="mt-2 h-auto rounded-xs border-dashed border-foreground/40 px-2.5 py-1 text-sm whitespace-normal text-foreground">
+            <Badge variant="outline" className="mt-2 h-auto rounded-lg border-dashed border-foreground/40 px-2.5 py-1 text-sm whitespace-normal text-foreground">
               {notice}
             </Badge>
           )}
@@ -136,13 +136,13 @@ export function ABPlayer({ title, versions, durationSeconds, notice }: ABPlayerP
           }}
           spacing={0}
           variant="outline"
-          className="w-full rounded-xs sm:w-auto"
+          className="w-full rounded-lg sm:w-auto"
         >
           {versions.map((version) => (
             <ToggleGroupItem
               key={version.id}
               value={version.id}
-              className="h-11 flex-1 rounded-xs px-6 text-[0.9375rem] data-[pressed]:bg-foreground data-[pressed]:text-background sm:flex-none group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-xs group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-xs"
+              className="h-11 flex-1 rounded-lg px-6 text-[0.9375rem] data-[pressed]:bg-foreground data-[pressed]:text-background sm:flex-none group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-lg"
             >
               {version.label}
             </ToggleGroupItem>

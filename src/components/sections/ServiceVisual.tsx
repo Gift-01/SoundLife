@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { homeImage, serviceImageKeys } from "@/lib/home-images";
 import { cn } from "@/lib/utils";
 import type { Service, ServiceId } from "@/types/content";
 
@@ -170,13 +171,14 @@ type ServiceVisualProps = { service: Service; className?: string; sizes?: string
 /** The service photograph, or a drawing of the work itself until a photograph is supplied. */
 export function ServiceVisual({ service, className, sizes }: ServiceVisualProps) {
   const Visual = visuals[service.id];
+  const image = service.image ?? homeImage(serviceImageKeys[service.id]);
 
   return (
-    <div className={cn("relative aspect-[16/10] overflow-hidden rounded-lg bg-muted", className)}>
-      {service.image ? (
+    <div className={cn("relative aspect-[16/10] overflow-hidden rounded-2xl bg-muted", className)}>
+      {image ? (
         <Image
-          src={service.image.src}
-          alt={service.image.alt}
+          src={image.src}
+          alt={image.alt}
           fill
           sizes={sizes ?? "(min-width: 1024px) 50vw, 100vw"}
           className="object-cover"

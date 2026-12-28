@@ -16,9 +16,9 @@ export function FormSuccess({ title, onReset, resetLabel }: FormSuccessProps) {
   }, []);
 
   return (
-    <div className="rounded-xl border bg-card p-8">
+    <div className="rounded-2xl border bg-card p-8">
       <CircleCheck aria-hidden="true" className="size-10 text-primary" />
-      <h2 ref={headingRef} tabIndex={-1} className="mt-5 scroll-mt-40 text-2xl font-semibold outline-none">
+      <h2 ref={headingRef} tabIndex={-1} className="mt-5 scroll-mt-40 text-h3 outline-none">
         {title}
       </h2>
       <p className="mt-3 max-w-prose text-lg text-pretty">
@@ -26,7 +26,7 @@ export function FormSuccess({ title, onReset, resetLabel }: FormSuccessProps) {
         <strong>Nothing has been sent to Lifesound Productions</strong>, and your details have not
         left this device.
       </p>
-      <Button variant="outline" onClick={onReset} className="mt-6 h-12 px-6 text-base">
+      <Button variant="outline" onClick={onReset} size="cta" className="mt-6">
         {resetLabel}
       </Button>
     </div>

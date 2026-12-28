@@ -2,21 +2,20 @@
 
 import { useId, useState } from "react";
 import { Check, Minus, Plus } from "lucide-react";
-import Link from "next/link";
 
+import { ButtonLink } from "@/components/layout/ButtonLink";
 import { defaultCurrency } from "@/data/pricing";
 import { bookingUrl, getAddOnsFor } from "@/lib/booking-params";
 import { formatMoney } from "@/lib/format";
 import { calculateQuote, MAX_UNITS } from "@/lib/quote";
 import { formatPackagePrice, getBookablePackages } from "@/lib/service-pricing";
-import { cn } from "@/lib/utils";
 
 const SERVICE_ID = "mixing-mastering";
 const packageOptions = getBookablePackages(SERVICE_ID);
 const addOnOptions = getAddOnsFor(SERVICE_ID).filter(({ price }) => price[defaultCurrency] !== null);
 
 const optionClass =
-  "flex cursor-pointer items-center gap-4 rounded-xl border bg-background px-4 py-3.5 transition-colors duration-200 hover:border-copper has-checked:border-[#252722] has-checked:bg-card has-focus-visible:ring-3 has-focus-visible:ring-ring/60";
+  "flex cursor-pointer items-center gap-4 rounded-xl border bg-background px-4 py-3.5 transition-colors duration-200 hover:border-copper has-checked:border-foreground has-checked:bg-card has-focus-visible:ring-3 has-focus-visible:ring-ring/60";
 
 /**
  * The homepage estimate: one fixed-price package, any priced add-ons and a number of songs. It uses
@@ -39,7 +38,7 @@ export function QuickQuote() {
     <form
       aria-label="Estimate calculator"
       onSubmit={(event) => event.preventDefault()}
-      className="rounded-2xl border bg-card p-5 shadow-[0_30px_60px_-30px_rgb(37_39_34/0.3)] sm:p-8"
+      className="rounded-2xl border bg-card p-5 sm:p-8"
     >
       <fieldset>
         <legend className="text-label text-muted-foreground">Package</legend>
@@ -56,13 +55,15 @@ export function QuickQuote() {
               />
               <span
                 aria-hidden="true"
-                className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-input transition-colors peer-checked:border-[#252722] peer-checked:bg-[#252722]"
+                className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-input transition-colors peer-checked:border-foreground peer-checked:bg-foreground"
               >
                 <span className="size-1.5 rounded-full bg-white" />
               </span>
-              <span className="flex-1 font-medium">{item.name}</span>
-              <span className="text-[0.9375rem] text-muted-foreground tabular-nums">
-                {formatPackagePrice(item)}
+              <span className="flex-1 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
+                <span className="block font-medium">{item.name}</span>
+                <span className="block text-[0.9375rem] text-muted-foreground tabular-nums">
+                  {formatPackagePrice(item)}
+                </span>
               </span>
             </label>
           ))}
@@ -89,14 +90,16 @@ export function QuickQuote() {
                 />
                 <span
                   aria-hidden="true"
-                  className="grid size-5 shrink-0 place-items-center rounded-[5px] border-2 border-input transition-colors peer-checked:border-[#252722] peer-checked:bg-[#252722] [&>svg]:scale-0 [&>svg]:transition-transform peer-checked:[&>svg]:scale-100"
+                  className="grid size-5 shrink-0 place-items-center rounded-[5px] border-2 border-input transition-colors peer-checked:border-foreground peer-checked:bg-foreground [&>svg]:scale-0 [&>svg]:transition-transform peer-checked:[&>svg]:scale-100"
                 >
                   <Check className="size-3.5 text-white" strokeWidth={3} />
                 </span>
-                <span className="flex-1 font-medium">{addOn.name}</span>
-                <span className="text-[0.9375rem] text-muted-foreground tabular-nums">
-                  {formatMoney(addOn.price[defaultCurrency] ?? 0, defaultCurrency)}
-                  {addOn.perUnit ? " per song" : ""}
+                <span className="flex-1 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
+                  <span className="block font-medium">{addOn.name}</span>
+                  <span className="block text-[0.9375rem] text-muted-foreground tabular-nums">
+                    {formatMoney(addOn.price[defaultCurrency] ?? 0, defaultCurrency)}
+                    {addOn.perUnit ? " per song" : ""}
+                  </span>
                 </span>
               </label>
             ))}
@@ -166,7 +169,7 @@ export function QuickQuote() {
           For songs up to 10 minutes. Longer songs and replaced files cost extra. This is an
           estimate, not a booking.
         </p>
-        <Link
+        <ButtonLink
           href={bookingUrl({
             serviceId: SERVICE_ID,
             packageId,
@@ -174,12 +177,11 @@ export function QuickQuote() {
             addOnIds,
             currency: defaultCurrency,
           })}
-          className={cn(
-            "mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#f6f5f1] text-[0.9375rem] font-semibold text-[#252722] transition-colors duration-300 hover:bg-copper hover:text-white focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none",
-          )}
+          variant="solid"
+          className="mt-6 w-full"
         >
           Continue with this enquiry
-        </Link>
+        </ButtonLink>
       </div>
     </form>
   );

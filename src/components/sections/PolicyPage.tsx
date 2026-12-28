@@ -24,13 +24,13 @@ export function PolicyPage({ policy }: { policy: Policy }) {
       <Section>
         <div className="grid max-w-3xl gap-10 text-lg">
           {message && (
-            <p className="rounded-lg border bg-card p-6">
+            <p className="rounded-2xl border bg-card p-6">
               <strong>{message.title}</strong> {message.text}
             </p>
           )}
           {policy.sections.map(({ heading, paragraphs = [], points = [], note }) => (
             <section key={heading}>
-              <h2 className="text-2xl font-semibold">{heading}</h2>
+              <h2 className="text-h3">{heading}</h2>
               <div className="mt-3 grid gap-3">
                 {note && <PlaceholderNote>{note}</PlaceholderNote>}
                 {paragraphs.map((paragraph) => (

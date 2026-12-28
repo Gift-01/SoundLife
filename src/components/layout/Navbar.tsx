@@ -6,7 +6,7 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { primaryAction } from "@/data/site";
 
-
+/** The one header, rendered by the root layout on every page. */
 export function Navbar() {
   return (
     <HeaderFrame>
@@ -19,7 +19,7 @@ export function Navbar() {
           <ButtonLink
             href={primaryAction.href}
             size="sm"
-            className="hidden min-[400px]:inline-flex lg:h-11 rounded-2xl"
+            className="hidden min-[400px]:inline-flex"
           >
             {primaryAction.label}
           </ButtonLink>

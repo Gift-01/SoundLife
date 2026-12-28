@@ -16,6 +16,7 @@ import sharp from "sharp";
 
 const wide = { width: 2400, height: 1350 };
 const standard = { width: 1600, height: 1200 };
+const portrait = { width: 1200, height: 1500 };
 
 const slots = {
   "lifesound-hero-studio": wide,
@@ -25,6 +26,7 @@ const slots = {
   "lifesound-studio-equipment": standard,
   "lifesound-studio-atmosphere": wide,
   "lifesound-production-process": standard,
+  "lifesound-engineer-portrait": portrait,
 };
 
 const source = process.argv[2];

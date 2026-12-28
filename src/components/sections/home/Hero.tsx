@@ -1,12 +1,10 @@
 /** @format */
 
 import Image from 'next/image';
+import { ButtonLink } from '@/components/layout/ButtonLink';
 import { Container } from '@/components/layout/Container';
 import { siteImages } from '@/data/site';
 import { homeImage } from '@/lib/home-images';
-
-const heroButton =
-	'inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-[0.9375rem] font-semibold transition-colors duration-300';
 
 export function Hero() {
 	const photo = siteImages.hero ?? homeImage('hero');
@@ -14,7 +12,7 @@ export function Hero() {
 	return (
 		<section
 			aria-labelledby="hero-heading"
-			className="surface-charcoal relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#1b1c18]"
+			className="surface-charcoal relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink"
 		>
 			<div
 				aria-hidden="true"
@@ -32,7 +30,7 @@ export function Hero() {
 							className="slow-zoom object-cover"
 						/>
 						<div className="light-drift absolute -top-1/4 right-0 size-[60vmax] rounded-full bg-[radial-gradient(closest-side,rgb(183_123_89/0.3),transparent)] mix-blend-screen" />
-						<div className="absolute inset-0 bg-gradient-to-r from-[#1b1c18]/90 via-[#1b1c18]/65 to-[#1b1c18]/30" />
+						<div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/30" />
 					</>
 				:	<>
 						<div className="light-drift absolute -top-1/4 -left-1/4 size-[70vmax] rounded-full bg-[radial-gradient(closest-side,rgb(183_123_89/0.22),transparent)]" />
@@ -40,11 +38,11 @@ export function Hero() {
 						<div className="absolute inset-0 bg-[linear-gradient(to_right,rgb(246_245_241/0.04)_1px,transparent_1px)] bg-[size:72px_100%] [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]" />
 					</>
 				}
-				<div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#1b1c18]/80 to-transparent" />
+				<div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink/80 to-transparent" />
 			</div>
 
-			<Container className="grid gap-12 pt-32 pb-20 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:pt-36 lg:pb-24">
-				<div>
+			<Container className="pt-32 pb-20 lg:pt-36 lg:pb-24">
+				<div className="max-w-[56rem]">
 					<p className="enter inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-label text-[#e8d2c4] backdrop-blur-sm text-xs">
 						<span
 							aria-hidden="true"
@@ -66,18 +64,18 @@ export function Hero() {
 						organisations.
 					</p>
 					<div className="enter mt-10 flex flex-col gap-3 [animation-delay:240ms] sm:flex-row">
-						<a
+						<ButtonLink
 							href="#start-project"
-							className={`${heroButton} bg-[#f6f5f1] text-[#252722] hover:bg-copper hover:text-white`}
+							variant="solid"
 						>
 							Start a project
-						</a>
-						<a
+						</ButtonLink>
+						<ButtonLink
 							href="#work"
-							className={`${heroButton} border border-white/30 text-[#f6f5f1] hover:border-white hover:bg-white/10`}
+							variant="outline"
 						>
 							Explore services &amp; samples
-						</a>
+						</ButtonLink>
 					</div>
 				</div>
 			</Container>

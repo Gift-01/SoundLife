@@ -30,6 +30,9 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --color-copper: var(--copper);
+  --color-ink: var(--ink);
+  --color-divider: var(--divider);
+  --color-primary-hover: var(--primary-hover);
   --color-grey: var(--grey);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -84,14 +87,15 @@
 }
 
 
-/* Heading style without a size, used by inner pages that set their own size. */
-@utility text-display {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  text-wrap: balance;
-}
+/*
+ * Type scale: text-hero (homepage H1), text-h1 (other pages' H1), text-h2 (sections), text-h3 and
+ * text-h4 (inside sections), text-lead (introductions) and text-label (small capitals).
+ * Do not pass these through cn() together with a text colour: it treats both as "text-*" and drops
+ * the size.
+ *
+ * Corners: rounded-full for buttons and chips, rounded-2xl for cards, panels and images,
+ * rounded-xl for options and panels inside a card, rounded-lg for form fields.
+ */
 
 /* The homepage H1. */
 @utility text-hero {
@@ -100,6 +104,16 @@
   font-size: clamp(2.5rem, 1.45rem + 3.4vw, 4.25rem);
   letter-spacing: -0.035em;
   line-height: 1.04;
+  text-wrap: balance;
+}
+
+/* The H1 of every other page. */
+@utility text-h1 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.6rem + 2.1vw, 3.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -167,6 +181,7 @@
   --muted-foreground: #b8b5ad;
   --primary: #d19a7a;
   --border: rgb(246 245 241 / 14%);
+  --divider: rgb(246 245 241 / 24%);
   --ring: #d19a7a;
   background-color: var(--background);
   color: var(--foreground);
@@ -222,6 +237,7 @@
   --popover: #ffffff;
   --popover-foreground: #252722;
   --primary: #8f5a3c;
+  --primary-hover: #7e4f35;
   --primary-foreground: #ffffff;
   --secondary: #e9e6de;
   --secondary-foreground: #252722;
@@ -231,11 +247,15 @@
   --accent-foreground: #252722;
   --destructive: #b91c1c;
   --border: rgb(37 39 34 / 14%);
+  /* The line under the navbar. A little stronger than --border, and light on dark surfaces. */
+  --divider: rgb(37 39 34 / 20%);
   /* Darker than --border so that form fields have an outline people can see (3:1). */
   --input: #8f8c85;
   --ring: #b77b59;
   --copper: #b77b59;
   --grey: #b8b5ad;
+  /* Deeper than Deep Charcoal: the homepage hero and enquiry sections. */
+  --ink: #1b1c18;
 }
 
 /*
@@ -289,21 +309,6 @@
   }
 }
 
-/* The header's bottom hairline fades in over the first 8px of scrolling. */
-@utility header-scrolled {
-  @supports (animation-timeline: scroll()) {
-    animation: header-hairline linear both;
-    animation-timeline: scroll();
-    animation-range: 0 8px;
-  }
-}
-
-@keyframes header-hairline {
-  from {
-    border-bottom-color: transparent;
-  }
-}
-
 /*
  * Homepage motion. Everything here is decoration on top of content that is already visible:
  * browsers without scroll-driven animations, and visitors who prefer reduced motion, see the
@@ -321,7 +326,7 @@
 @utility header-overlay {
   --foreground: #f6f5f1;
   --muted-foreground: #d6d3cb;
-  --border: transparent;
+  --divider: rgb(246 245 241 / 24%);
   background-color: transparent;
   color: var(--foreground);
 }
@@ -397,6 +402,7 @@
   --primary: #8f5a3c;
   --primary-foreground: #ffffff;
   --border: rgb(37 39 34 / 14%);
+  --divider: rgb(37 39 34 / 20%);
   --ring: #b77b59;
   color: var(--foreground);
 }

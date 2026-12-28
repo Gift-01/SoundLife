@@ -8,11 +8,11 @@ import { SAMPLE_DURATION_SECONDS, waveforms } from "@/data/waveforms";
  */
 export function MixMasterComparison() {
   return (
-    <div id="compare-mix-master" className="mt-12 border-t pt-10">
+    <div id="compare-mix-master">
       <h3 className="text-h4">Hear the difference</h3>
-      <p className="mt-2 max-w-[34rem] text-pretty text-muted-foreground">
-        Switch between the mix and the master while it plays. Same moment, same song, a different
-        finish. Listen for the low end and the overall loudness.
+      <p className="mt-2 max-w-[40rem] text-pretty text-muted-foreground">
+        Switch between the mix and the master while it plays. Listen for the low end and the overall
+        loudness.
       </p>
       <div className="mt-6">
         <ABPlayer

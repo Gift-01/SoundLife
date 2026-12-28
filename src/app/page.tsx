@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { CapabilityTicker } from "@/components/sections/home/CapabilityTicker";
 import { Hero } from "@/components/sections/home/Hero";
 import { HomePricing } from "@/components/sections/home/HomePricing";
+import { MeetTheEngineer } from "@/components/sections/home/MeetTheEngineer";
 import { ProjectEnquiry } from "@/components/sections/home/ProjectEnquiry";
 import { StudioIntro } from "@/components/sections/home/StudioIntro";
 import { WorkShowcase } from "@/components/sections/home/WorkShowcase";
@@ -28,9 +29,10 @@ export default function HomePage() {
       />
       <Hero />
       <CapabilityTicker />
+      <StudioIntro />
       <WorkShowcase />
       <HomePricing />
-      <StudioIntro />
+      <MeetTheEngineer />
       <ProjectEnquiry />
     </>
   );

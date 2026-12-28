@@ -4,8 +4,11 @@ import { cn } from "@/lib/utils";
 type SectionProps = {
   children: React.ReactNode;
   className?: string;
-  /** "stone" marks out a section. Alternate it with ivory; never use copper as a background. */
-  tone?: "ivory" | "stone";
+  /**
+   * "stone" marks out a section. Alternate it with ivory; never use copper as a background. "ink"
+   * is the dark closing section of the homepage.
+   */
+  tone?: "ivory" | "stone" | "ink";
   /** A hairline above the section. Needed where two ivory sections meet. */
   divider?: boolean;
   size?: React.ComponentProps<typeof Container>["size"];
@@ -27,7 +30,12 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("section-y", divider && "border-t", tone === "stone" && "surface-stone")}
+      className={cn(
+        "section-y",
+        divider && "border-t",
+        tone === "stone" && "surface-stone",
+        tone === "ink" && "surface-charcoal bg-ink",
+      )}
     >
       <Container size={size} className={className}>
         {children}
@@ -41,7 +49,7 @@ type SectionHeadingProps = {
   title: string;
   /** The introduction under the heading. */
   children?: React.ReactNode;
-  /** A short index label above the heading, such as "01 — Showcase". */
+  /** A short label above the heading, such as "Inside Lifesound". */
   eyebrow?: string;
   /** "split" puts the introduction beside the heading on desktops. */
   layout?: "stacked" | "split";

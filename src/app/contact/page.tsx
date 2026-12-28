@@ -17,15 +17,15 @@ export default function ContactPage() {
       <PageHeader title="Talk to us">
         Ask a question, or use the booking form if you already know what you need.
       </PageHeader>
-      <Section className="grid gap-16 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
-        <section aria-labelledby="details-heading">
-          <h2 id="details-heading" className="text-display mb-8 text-2xl sm:text-3xl">
+      <Section className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-x-16">
+        <section aria-labelledby="details-heading" className="lg:col-span-5">
+          <h2 id="details-heading" className="mb-8 text-h3">
             Contact details
           </h2>
           <ContactDetails />
         </section>
-        <section aria-labelledby="message-heading">
-          <h2 id="message-heading" className="text-display mb-8 text-2xl sm:text-3xl">
+        <section aria-labelledby="message-heading" className="lg:col-span-7">
+          <h2 id="message-heading" className="mb-8 text-h3">
             Send a message
           </h2>
           <ContactForm />

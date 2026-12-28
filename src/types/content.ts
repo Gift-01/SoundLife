@@ -10,6 +10,10 @@ export type ServiceId = 'mixing-mastering' | 'live-sound' | 'live-recording' | '
 export type Service = {
 	id: ServiceId;
 	title: string;
+	/** For places with little room, such as the footer and the jump links. */
+	shortTitle: string;
+	/** The situation the service answers, so visitors can choose by need rather than by name. */
+	situation: string;
 	summary: string;
 	description: string;
 	capabilities: string[];
@@ -82,6 +86,8 @@ export type Policy = {
 
 export type AboutContent = {
 	introduction: string;
+	/** Short practical facts about working with the studio. */
+	facts: { label: string; text: string }[];
 	background: string[];
 	mission: string | null;
 	vision: string | null;

@@ -4,6 +4,8 @@ export const services: Service[] = [
   {
     id: "mixing-mastering",
     title: "Music Mixing and Mastering",
+    shortTitle: "Mixing & Mastering",
+    situation: "You have recorded songs to finish",
     summary: "Turn finished recordings into a balanced, release-ready record.",
     description:
       "We take your recorded tracks and shape them into one clear picture: vocals that sit where they should, instruments with their own space, and a master that holds together on phones, cars and large systems.",
@@ -36,6 +38,8 @@ export const services: Service[] = [
   {
     id: "live-sound",
     title: "Live Sound Reinforcement",
+    shortTitle: "Live Sound",
+    situation: "You are running an event or service",
     summary: "Front-of-house and monitor engineering for concerts, services and events.",
     description:
       "We run the sound so the people on stage can perform and the people in the room can hear. That covers the console, the monitors and the tuning of the system for the space.",
@@ -68,6 +72,8 @@ export const services: Service[] = [
   {
     id: "live-recording",
     title: "Live Multitrack Recording",
+    shortTitle: "Multitrack Recording",
+    situation: "You want a live performance captured to mix later",
     summary: "Capture every source separately, ready for post-production.",
     description:
       "We record each microphone and instrument on its own track during the performance, so the energy of the room is kept and every part can still be mixed properly afterwards.",
@@ -99,6 +105,8 @@ export const services: Service[] = [
   {
     id: "audio-systems",
     title: "Audio Systems Consultation and Installation",
+    shortTitle: "Audio Systems",
+    situation: "You are equipping or improving a building",
     summary: "Plan, specify and set up a sound system that suits your space.",
     description:
       "We help churches, venues and organisations choose the right equipment, coordinate its installation and configure it so that the system works well in the room it was bought for.",

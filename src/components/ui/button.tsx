@@ -9,7 +9,7 @@ const buttonVariants = cva(
 	{
 		variants: {
 			variant: {
-				default: 'bg-primary text-primary-foreground hover:bg-primary/80',
+				default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
 				outline:
 					'border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
 				secondary:
@@ -32,6 +32,9 @@ const buttonVariants = cva(
 				'icon-sm':
 					'size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg',
 				'icon-lg': 'size-9',
+				// Lifesound sizes: every call to action on the site, links (ButtonLink) and forms alike.
+				cta: 'h-12 gap-2 rounded-full px-6 text-[0.9375rem]',
+				'cta-sm': 'h-10 gap-2 rounded-full px-5 text-[0.9375rem]',
 			},
 		},
 		defaultVariants: {
