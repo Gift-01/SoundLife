@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Marks content that Lifesound Productions still has to supply or approve. */
+/** Marks content that Lifesound Production still has to supply or approve. */
 export function PlaceholderNote({ className, children, ...props }: React.ComponentProps<"p">) {
   return (
     <p

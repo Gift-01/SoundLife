@@ -26,7 +26,7 @@ export function MediaFrame({
   overlay,
 }: MediaFrameProps) {
   return (
-    <div className={cn("relative overflow-hidden rounded-lg bg-muted", className)}>
+    <div className={cn("relative overflow-hidden rounded-2xl bg-muted", className)}>
       {image ? (
         <>
           <Image

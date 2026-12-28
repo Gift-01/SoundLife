@@ -163,11 +163,3 @@ export const extraCharges: { label: string; charge: string }[] = [
 export function getPackage(id: string) {
   return packages.find((item) => item.id === id);
 }
-
-/** The lowest published price for a service in one currency, or null if there is none. */
-export function getStartingPackage(serviceId: string, currency: Currency) {
-  return packages
-    .filter((item) => item.serviceId === serviceId && item.price[currency] !== null)
-    .toSorted((a, b) => (a.price[currency] ?? 0) - (b.price[currency] ?? 0))
-    .at(0);
-}

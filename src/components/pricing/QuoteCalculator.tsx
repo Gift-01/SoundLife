@@ -25,7 +25,7 @@ export function QuoteCalculator() {
     selectedPackage && canBookInstantly(selectedPackage) && quote && quote.total !== null;
 
   return (
-    <div className="grid overflow-hidden rounded-xl border bg-card lg:grid-cols-2">
+    <div className="grid overflow-hidden rounded-2xl border bg-card lg:grid-cols-2">
       <form
         aria-label="Quotation calculator"
         className="p-6 sm:p-10"
@@ -39,8 +39,8 @@ export function QuoteCalculator() {
           onChange={(changes) => setSelection((current) => ({ ...current, ...changes }))}
         />
       </form>
-      <div className="surface-stone flex flex-col p-6 sm:p-10">
-        <h3 className="text-xl font-semibold">Your estimate</h3>
+      <div className="surface-silver flex flex-col p-6 sm:p-10">
+        <h3 className="text-h4">Your estimate</h3>
         <div aria-live="polite" className="mt-4">
           {quote ? (
             <PriceBreakdown quote={quote} />

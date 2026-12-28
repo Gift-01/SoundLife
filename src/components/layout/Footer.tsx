@@ -1,103 +1,119 @@
 import Link from "next/link";
 
+import { ButtonLink } from "@/components/layout/ButtonLink";
 import { Container } from "@/components/layout/Container";
 import { CopyrightYear } from "@/components/layout/CopyrightYear";
 import { Logo } from "@/components/layout/Logo";
-import { PlaceholderNote } from "@/components/layout/PlaceholderNote";
 import { services } from "@/data/services";
 import { contact, mainNavigation, policyNavigation, site, socialLinks } from "@/data/site";
 import { phoneUrl, whatsappUrl } from "@/lib/contact-links";
 import { showPlaceholders } from "@/lib/placeholders";
 
-type FooterLink = { label: string; href: string; external?: boolean };
+const linkClass =
+  "inline-flex min-h-11 items-center decoration-1 underline-offset-4 transition-colors hover:text-primary hover:underline sm:min-h-8";
 
-/** Contact details and social pages that are not confirmed yet are left out. */
-const contactLinks: FooterLink[] = [
-  contact.email && { label: contact.email, href: `mailto:${contact.email}` },
-  contact.phone && { label: contact.phone, href: phoneUrl(contact.phone) },
-  contact.whatsapp && { label: "WhatsApp", href: whatsappUrl(contact.whatsapp), external: true },
-  ...socialLinks.map(({ label, url }) => url && { label, href: url, external: true }),
-].filter((link): link is FooterLink => !!link);
-
-const missingContactDetails = [
-  !contact.email && "email",
-  !contact.phone && "phone",
-  !contact.whatsapp && "WhatsApp",
-  !contact.address && "address",
-  socialLinks.some(({ url }) => !url) && "social media links",
-].filter(Boolean);
-
-const columns: { heading: string; links: FooterLink[] }[] = [
+const linkColumns = [
   {
-    heading: "Navigate",
+    heading: "Navigation",
     links: [...mainNavigation, { label: "FAQ", href: "/faq" }],
+    className: "lg:col-span-2",
   },
   {
     heading: "Services",
-    links: services.map(({ id, title }) => ({ label: title, href: `/services#${id}` })),
-  },
-  {
-    heading: "Contact",
-    links: [...contactLinks, { label: "Send a message", href: "/contact" }],
+    links: services.map(({ id, shortTitle }) => ({ label: shortTitle, href: `/services#${id}` })),
+    className: "lg:col-span-3",
   },
 ];
 
-const linkClass =
-  "inline-flex min-h-11 items-center py-1 decoration-1 underline-offset-4 transition-colors hover:text-primary hover:underline sm:min-h-0 sm:py-1.5";
+/** Details that are not confirmed yet are marked when running the site locally, and left out otherwise. */
+const contactRows = [
+  { label: "Email", value: contact.email, href: contact.email && `mailto:${contact.email}` },
+  { label: "Phone", value: contact.phone, href: contact.phone && phoneUrl(contact.phone) },
+  { label: "WhatsApp", value: contact.whatsapp, href: contact.whatsapp && whatsappUrl(contact.whatsapp) },
+  { label: "Location", value: contact.address ?? contact.coverage, href: null },
+].filter(({ value }) => value || showPlaceholders);
+
+const visibleSocialLinks = socialLinks.filter(({ url }) => url || showPlaceholders);
+
+function ColumnHeading({ children }: { children: React.ReactNode }) {
+  return <h2 className="text-label text-muted-foreground">{children}</h2>;
+}
 
 export function Footer() {
   return (
-    <footer className="surface-charcoal">
-      <Container className="pt-18 pb-10 lg:pt-24">
-        <div className="grid gap-14 lg:grid-cols-[4fr_8fr] lg:gap-10">
-          <div>
-            <Logo />
-            <p className="mt-5 max-w-xs text-pretty text-muted-foreground">{site.summary}</p>
-            <p className="mt-3 max-w-xs text-sm text-muted-foreground">{contact.coverage}</p>
-            {contact.address && (
-              <address className="mt-3 max-w-xs text-sm text-muted-foreground not-italic">
-                {contact.address}
-              </address>
+    <footer className="surface-charcoal border-t">
+      <Container className="pt-16 pb-8 lg:pt-20">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-12">
+          <div className="col-span-2 md:col-span-1 lg:col-span-4">
+            <Logo className="h-12" />
+            <p className="mt-5 max-w-xs text-[0.9375rem] text-pretty text-muted-foreground">
+              {site.summary}
+            </p>
+            {visibleSocialLinks.length > 0 && (
+              <ul aria-label="Social media" className="mt-5 flex flex-wrap gap-x-6 text-[0.9375rem]">
+                {visibleSocialLinks.map(({ label, url }) => (
+                  <li key={label}>
+                    {url ? (
+                      <a href={url} target="_blank" rel="noreferrer" className={linkClass}>
+                        {label}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      <span className="inline-flex min-h-8 items-center text-muted-foreground">
+                        {label} (placeholder)
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3">
-            {columns.map(({ heading, links }) => (
-              <nav
-                key={heading}
-                aria-label={heading}
-                className={heading === "Contact" ? "col-span-2 md:col-span-1" : undefined}
-              >
-                <span aria-hidden="true" className="block h-0.5 w-6 bg-copper" />
-                <h2 className="mt-4 text-label text-muted-foreground">{heading}</h2>
-                <ul className="mt-4">
-                  {links.map(({ label, href, external }) => (
-                    <li key={label}>
-                      {external ? (
-                        <a href={href} target="_blank" rel="noreferrer" className={linkClass}>
-                          {label}
-                          <span className="sr-only"> (opens in a new tab)</span>
-                        </a>
-                      ) : (
-                        <Link href={href} className={linkClass}>
-                          {label}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-                {heading === "Contact" && showPlaceholders && missingContactDetails.length > 0 && (
-                  <PlaceholderNote className="mt-4 max-w-xs border-muted-foreground/40">
-                    To be added in data/site.ts: {missingContactDetails.join(", ")}, and business
-                    information (registered name and hours).
-                  </PlaceholderNote>
-                )}
-              </nav>
-            ))}
+
+          {linkColumns.map(({ heading, links, className }) => (
+            <nav key={heading} aria-label={heading} className={className}>
+              <ColumnHeading>{heading}</ColumnHeading>
+              <ul className="mt-3 grid gap-1 text-[0.9375rem]">
+                {links.map(({ label, href }) => (
+                  <li key={href}>
+                    <Link href={href} className={linkClass}>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          <div className="col-span-2 md:col-span-1 lg:col-span-3">
+            <ColumnHeading>Contact</ColumnHeading>
+            <dl className="mt-4 grid gap-3 text-[0.9375rem]">
+              {contactRows.map(({ label, value, href }) => (
+                <div key={label}>
+                  <dt className="text-sm text-muted-foreground">{label}</dt>
+                  <dd>
+                    {href ? (
+                      <a href={href} className="break-words underline-offset-4 hover:text-primary hover:underline">
+                        {value}
+                      </a>
+                    ) : (
+                      (value ?? "Placeholder: to be supplied")
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <ButtonLink href="/contact" variant="outline" size="sm" className="mt-6">
+              Send an enquiry
+            </ButtonLink>
           </div>
         </div>
-        <div className="mt-18 flex flex-col gap-6 border-t pt-8 text-sm text-muted-foreground lg:flex-row lg:items-start lg:justify-between">
+
+        <div className="mt-14 flex flex-col gap-4 border-t pt-6 text-sm text-muted-foreground xl:flex-row xl:items-center xl:justify-between">
+          <p className="shrink-0">
+            © <CopyrightYear /> {site.name}. All rights reserved.
+          </p>
           <nav aria-label="Policies">
-            <ul className="flex flex-wrap gap-x-6 gap-y-1">
+            <ul className="flex flex-wrap gap-x-6">
               {policyNavigation.map(({ label, href }) => (
                 <li key={href}>
                   <Link href={href} className={linkClass}>
@@ -107,9 +123,6 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <p className="shrink-0 lg:py-1.5">
-            © <CopyrightYear /> {site.name}. All rights reserved.
-          </p>
         </div>
       </Container>
     </footer>

@@ -1,4 +1,4 @@
-# Lifesound Productions — Homepage Design Specification
+# Lifesound Production — Homepage Design Specification
 
 **Status:** Approved as written on 22 December 2026. Implementation follows section 10.
 **Direction:** Premium Technical Hybrid
@@ -70,6 +70,10 @@ These are recommendations; the brief's own choice stays the default until you de
 ## 2. Design system
 
 ### 2.1 Colour
+
+> **Updated 28 December 2026:** the official logo replaced copper with cyan, and the warm neutrals
+> (ivory, stone, warm charcoal) became cool ones. The palette at the top of `src/app/globals.css` is the
+> current source; the colours below are kept for history.
 
 #### Brand palette (as supplied)
 
@@ -416,11 +420,11 @@ Each service name links to its card in Section 5.
 
 ---
 
-### Section 7 — Why Choose Lifesound Productions?
+### Section 7 — Why Choose Lifesound Production?
 
 **Purpose:** Turn general trust into specific reasons, without unverifiable claims.
 
-**Heading:** "Why Choose Lifesound Productions?"
+**Heading:** "Why Choose Lifesound Production?"
 **Content:** The six differentiators from the brief, using the existing copy in `WhyChooseUs.tsx` (approval needed, see section 9):
 
 1. Professional engineering experience
@@ -588,7 +592,7 @@ Style: white surface, 1px charcoal left border 3px wide, an info icon, Body text
 - Social: Instagram, YouTube, Facebook. **URLs are null**; omit until supplied. Icons with visible or `aria-label` names.
 - Policies: Terms, Privacy, Refunds and Cancellations, Revision Policy, Project Delivery Policy (`policyNavigation`).
 - Business information: **[CONFIRM]** registered business name, registration number (if you want it shown) and business hours.
-- Bottom bar: "© {year} Lifesound Productions. All rights reserved." (existing `CopyrightYear`) and the tagline.
+- Bottom bar: "© {year} Lifesound Production. All rights reserved." (existing `CopyrightYear`) and the tagline.
 
 **Layout**
 - Desktop: a 4/8 split: brand block left; three link columns right (Navigate, Services, Contact & social). Policies and copyright in a bottom bar divided by a hairline (ivory at 14%).

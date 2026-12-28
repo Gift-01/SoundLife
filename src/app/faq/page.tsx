@@ -22,16 +22,16 @@ export default function FaqPage() {
   return (
     <>
       <PageHeader title="Frequently asked questions" />
-      <Section className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-20">
-        <div>
-          <p className="text-lg text-muted-foreground">
+      <Section className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-16">
+        <div className="lg:col-span-4">
+          <p className="text-lead text-muted-foreground">
             If your question is not here, send it to us.
           </p>
           <TextLink href="/contact" className="mt-4">
             Contact us
           </TextLink>
         </div>
-        <Accordion className="border-y">
+        <Accordion className="border-y lg:col-span-8">
           {faqs.map(({ id, topic, question, answer, isPlaceholder }) => (
             <AccordionItem key={id} value={id}>
               <AccordionTrigger className="gap-6 py-5 text-lg">

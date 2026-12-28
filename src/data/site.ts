@@ -11,7 +11,7 @@ type ContactDetails = {
 };
 
 export const site = {
-  name: "Lifesound Productions",
+  name: "Lifesound Production",
   statement: "Sound that moves. Engineering that delivers.",
   /** The short description used in the hero and the footer. */
   summary:
@@ -47,9 +47,7 @@ export const primaryAction = { label: "Book a Service", href: "/booking" };
 
 export const mainNavigation = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Our Work", href: "/portfolio" },
   { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];

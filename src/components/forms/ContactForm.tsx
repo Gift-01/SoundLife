@@ -81,7 +81,7 @@ export function ContactForm() {
       <p className="text-sm text-muted-foreground">
         This form is a demonstration. It checks your message but does not send it.
       </p>
-      <Button type="submit" className="h-12 justify-self-start px-6 text-base">
+      <Button type="submit" size="cta" className="justify-self-start">
         Check message
       </Button>
     </form>

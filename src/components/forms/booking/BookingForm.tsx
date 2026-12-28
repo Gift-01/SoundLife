@@ -129,7 +129,7 @@ function BookingSteps({ initialSelection, initialPath }: BookingStepsProps) {
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="text-display mt-10 mb-8 scroll-mt-28 text-2xl sm:text-3xl outline-none"
+        className="mt-10 mb-8 scroll-mt-28 text-h3 outline-none"
       >
         {step === REVIEW_STEP ? `Check your ${values.path === "instant" ? "booking" : "enquiry"}` : steps[step]}
       </h2>
@@ -160,12 +160,12 @@ function BookingSteps({ initialSelection, initialPath }: BookingStepsProps) {
             type="button"
             variant="outline"
             onClick={() => goToStep(step - 1)}
-            className="h-12 px-6 text-base"
+            size="cta"
           >
             Back
           </Button>
         )}
-        <Button type="submit" className="h-12 px-6 text-base">
+        <Button type="submit" size="cta">
           {step === REVIEW_STEP ? "Finish demonstration" : "Continue"}
         </Button>
       </div>

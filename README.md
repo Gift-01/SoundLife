@@ -1,6 +1,6 @@
-# Lifesound Productions
+# Lifesound Production
 
-Website for Lifesound Productions, a professional audio production and sound solutions company.
+Website for Lifesound Production, a professional audio production and sound solutions company.
 
 Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 UI components are copied from shadcn/ui.
@@ -49,8 +49,8 @@ Anything marked "Placeholder" on the site comes from these files:
 | -------------------------- | ---------------------------------------------------------------- |
 | `src/data/site.ts`         | Email, phone, WhatsApp, address, social links, photographs       |
 | `src/data/pricing.ts`      | NGN prices, what the add-ons are, non-mixing prices              |
-| `src/data/portfolio.ts`    | Real projects, artwork and audio (files go in `public/audio/`)   |
-| `src/data/about.ts`        | History, mission, vision, founder, clients                       |
+| `src/data/portfolio.ts`    | Projects, artwork and audio (not shown on any page at present)   |
+| `src/data/about.ts`        | Homepage introduction, studio facts, and the engineer            |
 | `src/data/testimonials.ts` | Real quotes, used with permission                                |
 | `src/data/faqs.ts`         | Answers about the other services                                 |
 | `src/data/policies.ts`     | `includedRevisions`, and the privacy policy text                 |
@@ -94,8 +94,12 @@ To add a component, once a page needs it:
 6. Run lint, typecheck and build, and try it in the browser before using it widely.
 
 The palette is set as variables in `src/app/globals.css`; change it there, not in components. Pages are
-ivory, cards and form fields are white, `surface-stone` marks out a section or panel, and `surface-charcoal` is for the footer. Keep `primary`
-(copper) for main buttons, active and selected states, focus and small accents. Text on it is charcoal,
-and `text-primary` should not be used for small text: both choices are about contrast.
+cool off-white, cards and form fields are white, `surface-silver` marks out a section or panel, and `surface-charcoal` is for the navbar,
+footer and dark sections. Main buttons are `brand`, the exact cyan of the logo, with charcoal text.
+`primary` is for links, active and selected states, focus and small accents: it is a deeper cyan on
+light surfaces and the logo's cyan on dark ones, because the logo's cyan is unreadable on off-white.
 
-Headings use Sora, through `text-display` or any `h1` to `h3`. Everything else uses DM Sans.
+The official logo is `public/images/brand/lifesound-logo.png`, shown through `components/layout/Logo.tsx`.
+Use it on dark surfaces only, and do not recolour it.
+
+Headings use Manrope, through `text-hero` and `text-h1` to `text-h4`. Everything else uses Inter.

@@ -5,10 +5,10 @@ type PageHeaderProps = { title: string; children?: React.ReactNode };
 /** The page title and introduction, used at the top of every page except Home. */
 export function PageHeader({ title, children }: PageHeaderProps) {
   return (
-    <Container className="py-20 sm:py-28">
-      <h1 className="text-display max-w-3xl text-4xl sm:text-5xl">{title}</h1>
+    <Container className="py-14 md:py-16 lg:py-20">
+      <h1 className="enter max-w-[52rem] text-h1">{title}</h1>
       {children && (
-        <p className="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">
+        <p className="enter mt-5 max-w-[38rem] text-lead text-muted-foreground [animation-delay:80ms]">
           {children}
         </p>
       )}

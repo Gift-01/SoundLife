@@ -1,7 +1,8 @@
-import { Section } from "@/components/layout/Section";
+import { Container } from "@/components/layout/Container";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { MixMasterComparison } from "@/components/sections/MixMasterComparison";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { ServiceIndex, ServiceJumpLinks } from "@/components/sections/ServiceChooser";
 import { ServiceDetail } from "@/components/sections/ServiceDetail";
 import { services } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
@@ -16,17 +17,21 @@ export const metadata = pageMetadata({
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader title="Audio services for the studio, the stage and the space.">
-        Choose a service to see what it includes and what you receive.
+      <PageHeader title="Find the right service for your project.">
+        What each service includes, what you receive, how it is priced and how to start.
       </PageHeader>
-      <Section className="divide-y">
-        {services.map((service) => (
-          <ServiceDetail key={service.id} service={service}>
-            {service.id === "mixing-mastering" && <MixMasterComparison />}
-          </ServiceDetail>
-        ))}
-      </Section>
-      <FinalCta />
+      <ServiceIndex />
+      <div className="lg:border-t">
+        <ServiceJumpLinks />
+        <Container className="divide-y pb-(--space-section)">
+          {services.map((service, index) => (
+            <ServiceDetail key={service.id} service={service} number={index + 1}>
+              {service.id === "mixing-mastering" && <MixMasterComparison />}
+            </ServiceDetail>
+          ))}
+        </Container>
+      </div>
+      <FinalCta variant="compact" message="Not sure which service fits? Tell us about your project." />
     </>
   );
 }

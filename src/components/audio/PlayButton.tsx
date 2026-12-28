@@ -11,7 +11,7 @@ type PlayButtonProps = {
   size?: "default" | "sm";
 };
 
-/** Charcoal circle; a copper ring shows while it plays. */
+/** Charcoal circle; a cyan ring shows while it plays. */
 export function PlayButton({ isPlaying, isLoading, label, onClick, size = "default" }: PlayButtonProps) {
   const Icon = isLoading ? LoaderCircle : isPlaying ? Pause : Play;
 
@@ -23,7 +23,7 @@ export function PlayButton({ isPlaying, isLoading, label, onClick, size = "defau
       className={cn(
         "flex shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-shadow",
         size === "default" ? "size-12" : "size-11",
-        isPlaying && "ring-2 ring-copper ring-offset-2 ring-offset-card",
+        isPlaying && "ring-2 ring-primary ring-offset-2 ring-offset-card",
       )}
     >
       <Icon

@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+
+:root {
+  --space-section: 4.5rem;
+  --space-section-sm: 2.5rem;
+}
+@media (width >= 48rem) {
+  :root {
+    --space-section: 6rem;
+    --space-section-sm: 3rem;
+  }
+}
+@media (width >= 64rem) {
+  :root {
+    --space-section: 7.5rem;
+    --space-section-sm: 3rem;
+  }
+}
+
 /* Keeps the dark: styles inside shadcn/ui components off. The site has one, light, theme. */
 @custom-variant dark (&:is(.dark, .dark *));
 
@@ -11,8 +29,12 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --color-copper: var(--copper);
-  --color-grey: var(--grey);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-charcoal: var(--charcoal);
+  --color-silver: var(--silver);
+  --color-off-white: var(--off-white);
+  --color-divider: var(--divider);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -65,18 +87,16 @@
   }
 }
 
+
 /*
- * Type scale (docs/homepage-design-spec.md, 2.2). Manrope for headings, Inter for text.
- * Sizes are fluid between the mobile and desktop values.
+ * Type scale: text-hero (homepage H1), text-h1 (other pages' H1), text-h2 (sections), text-h3 and
+ * text-h4 (inside sections), text-lead (introductions) and text-label (small capitals).
+ * Do not pass these through cn() together with a text colour: it treats both as "text-*" and drops
+ * the size.
+ *
+ * Corners: rounded-full for buttons and chips, rounded-2xl for cards, panels and images,
+ * rounded-xl for options and panels inside a card, rounded-lg for form fields.
  */
-/* Heading style without a size, used by inner pages that set their own size. */
-@utility text-display {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  text-wrap: balance;
-}
 
 /* The homepage H1. */
 @utility text-hero {
@@ -85,6 +105,16 @@
   font-size: clamp(2.5rem, 1.45rem + 3.4vw, 4.25rem);
   letter-spacing: -0.035em;
   line-height: 1.04;
+  text-wrap: balance;
+}
+
+/* The H1 of every other page. */
+@utility text-h1 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.6rem + 2.1vw, 3.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -129,39 +159,36 @@
   text-transform: uppercase;
 }
 
-/* Vertical padding of a page section: 72px, 96px from tablet, 120px from desktop. */
+/* Vertical padding of a page section. The sizes are set at the top of this file. */
 @utility section-y {
-  padding-block: 4.5rem;
-  @media (width >= 48rem) {
-    padding-block: 6rem;
-  }
-  @media (width >= 64rem) {
-    padding-block: 7.5rem;
-  }
+  padding-block: var(--space-section);
 }
 
-/* Soft Stone surface. Secondary text is set to a grey that still reads at 5:1 on stone. */
-@utility surface-stone {
-  --muted-foreground: #5f615a;
+/* Vertical padding of a thin strip between sections. The sizes are set at the top of this file. */
+@utility section-y-sm {
+  padding-block: var(--space-section-sm);
+}
+
+/* Soft Silver surface, for alternate sections and panels. */
+@utility surface-silver {
   background-color: var(--muted);
 }
 
-/* Deep Charcoal surface, used by the footer. Everything inside it picks up these colours. */
+/* Midnight Charcoal surface: the navbar, footer and dark sections. Everything inside picks up these colours. */
 @utility surface-charcoal {
-  --background: #252722;
-  --foreground: #f6f5f1;
-  --muted-foreground: #b8b5ad;
-  --primary: #d19a7a;
-  --border: rgb(246 245 241 / 14%);
-  --ring: #d19a7a;
+  --background: var(--charcoal);
+  --foreground: var(--off-white);
+  --muted-foreground: var(--steel);
+  --primary: var(--brand);
+  --primary-foreground: var(--charcoal);
+  --border: var(--slate);
+  --divider: var(--divider-on-dark);
+  --ring: var(--brand);
   background-color: var(--background);
   color: var(--foreground);
 }
 
-/*
- * Rises into place once as it scrolls into view. Browsers without scroll-driven animations,
- * and visitors who prefer reduced motion, see the content immediately.
- */
+
 @utility reveal {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
@@ -187,15 +214,16 @@
 }
 
 /*
- * The site's palette (docs/homepage-design-spec.md, 2.1).
- *   Warm Ivory #f6f5f1     page background
- *   Soft Stone #e9e6de     alternate section backgrounds
- *   Muted Copper #b77b59   non-text accents only: playheads, active indicators, focus, rules
- *   Deep Charcoal #252722  headings and text
- *   Pure White #ffffff     cards and content surfaces
- *   Muted Grey #b8b5ad     decorative borders (never text on light surfaces)
- * Muted Copper is too light behind or as text (3.2:1 on ivory), so buttons and copper text use
- * Copper Strong #8f5a3c (white text on it is 5.7:1).
+ * The site's palette. These are the only raw colours: everything else points at them, and components
+ * use the semantic names (bg-background, text-muted-foreground, border-border, bg-brand...).
+ *
+ * --brand is sampled from the middle of the official logo, which runs from #05fefe to #01b3f9. The
+ * hover is the logo's lower end. Two needs are not met by the palette itself:
+ *   --brand-deep  Cyan on off-white is only 1.6:1, so links, thin lines and active states on light
+ *                 surfaces use this darker cyan (5.7:1). bg-primary, text-primary and the other
+ *                 primary utilities pick the right one for the surface.
+ *   color-mix()   Steel Grey is too light for text or field outlines on off-white (2:1), so those
+ *                 mix it with Slate.
  */
 :root {
   /*
@@ -204,31 +232,50 @@
    */
   --content-width: clamp(1160px, 72vw, 1320px);
   --radius: 0.5rem;
-  --background: #f6f5f1;
-  --foreground: #252722;
-  --card: #ffffff;
-  --card-foreground: #252722;
-  --popover: #ffffff;
-  --popover-foreground: #252722;
-  --primary: #8f5a3c;
-  --primary-foreground: #ffffff;
-  --secondary: #e9e6de;
-  --secondary-foreground: #252722;
-  --muted: #e9e6de;
-  --muted-foreground: #5f615a;
-  --accent: #e9e6de;
-  --accent-foreground: #252722;
+
+  /* Palette */
+  --charcoal: #0b1015;
+  --slate: #26333d;
+  --steel: #a7b1b9;
+  --silver: #dce5e9;
+  --off-white: #f4f6f7;
+  --white: #ffffff;
+  --brand: #03d5fc;
+  --brand-hover: #01b3f9;
+  --brand-deep: #0a6a85;
+
+  /* Semantic names, for light surfaces. surface-charcoal and surface-light set them again. */
+  --background: var(--off-white);
+  --foreground: var(--charcoal);
+  --card: var(--white);
+  --card-foreground: var(--charcoal);
+  --popover: var(--white);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--brand-deep);
+  --primary-foreground: var(--white);
+  --secondary: var(--silver);
+  --secondary-foreground: var(--charcoal);
+  --muted: var(--silver);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--silver);
+  --accent-foreground: var(--charcoal);
   --destructive: #b91c1c;
-  --border: rgb(37 39 34 / 14%);
-  /* Darker than --border so that form fields have an outline people can see (3:1). */
-  --input: #8f8c85;
-  --ring: #b77b59;
-  --copper: #b77b59;
-  --grey: #b8b5ad;
+  --border: var(--border-on-light);
+  /* The line under the navbar. Stronger than --border, and light on dark surfaces. */
+  --divider: var(--divider-on-light);
+  /* Darker than --border so that form fields have an outline people can see (4.5:1). */
+  --input: color-mix(in srgb, var(--slate) 45%, var(--steel));
+  --ring: var(--brand-deep);
+
+  /* Shared by :root and the surface utilities. */
+  --text-secondary: color-mix(in srgb, var(--slate) 75%, var(--steel));
+  --border-on-light: color-mix(in srgb, var(--slate) 16%, transparent);
+  --divider-on-light: color-mix(in srgb, var(--slate) 24%, transparent);
+  --divider-on-dark: color-mix(in srgb, var(--steel) 32%, transparent);
 }
 
 /*
- * Keyboard focus: a copper ring with a thin charcoal edge, so it is visible on every surface, copper
+ * Keyboard focus: a cyan ring with a thin charcoal edge, so it is visible on every surface, cyan
  * buttons included. Outside @layer so that it applies to every component.
  */
 :where(a, button, select, [role="checkbox"], [role="radio"]):focus-visible {
@@ -278,17 +325,131 @@
   }
 }
 
-/* The header's bottom hairline fades in over the first 8px of scrolling. */
-@utility header-scrolled {
-  @supports (animation-timeline: scroll()) {
-    animation: header-hairline linear both;
-    animation-timeline: scroll();
-    animation-range: 0 8px;
+/*
+ * Homepage motion. Everything here is decoration on top of content that is already visible:
+ * browsers without scroll-driven animations, and visitors who prefer reduced motion, see the
+ * final state straight away.
+ */
+
+/* Smooth scrolling for in-page links, such as the hero's "Start a project". */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-@keyframes header-hairline {
-  from {
-    border-bottom-color: transparent;
+/* Over the homepage hero, the header is transparent with light text until the page scrolls. */
+@utility header-overlay {
+  --foreground: var(--off-white);
+  --muted-foreground: var(--silver);
+  --primary: var(--brand);
+  --primary-foreground: var(--charcoal);
+  --ring: var(--brand);
+  --divider: var(--divider-on-dark);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+/* An image (or panel) wipes open from the bottom as it scrolls into view. */
+@utility reveal-image {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal-image linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
   }
+}
+
+@keyframes reveal-image {
+  from {
+    clip-path: inset(18% 0 0 0);
+    opacity: 0.4;
+    scale: 1.04;
+  }
+}
+
+/* A slow push-in on a background photograph that eases back out, so it loops without a jump. */
+@utility slow-zoom {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: slow-zoom 28s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes slow-zoom {
+  to {
+    scale: 1.1;
+  }
+}
+
+/* The hero photograph brightens and settles into place once, then stays still. */
+@utility hero-settle {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-settle 1800ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    opacity: 0.35;
+    scale: 1.05;
+  }
+}
+
+/* The hero text rises in over the photograph. Pass the delay with [animation-delay:300ms]. */
+@utility hero-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-rise 900ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+/* Soft pools of light that drift over a background photograph, or stand in for a missing one. */
+@utility light-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: light-drift 18s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes light-drift {
+  to {
+    translate: 6% -4%;
+    scale: 1.15;
+  }
+}
+
+/* The ticker. The list is rendered an even number of times, so moving by half its width loops seamlessly. */
+@utility marquee {
+  animation: marquee 60s linear infinite;
+  &:hover {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* Restores the light palette inside a charcoal section, such as a card or a form. */
+@utility surface-light {
+  --background: var(--off-white);
+  --foreground: var(--charcoal);
+  --muted-foreground: var(--text-secondary);
+  --primary: var(--brand-deep);
+  --primary-foreground: var(--white);
+  --border: var(--border-on-light);
+  --divider: var(--divider-on-light);
+  --ring: var(--brand-deep);
+  color: var(--foreground);
 }

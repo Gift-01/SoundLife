@@ -141,7 +141,7 @@ export const policies: Record<PolicyId, Policy> = {
   privacy: {
     path: "/privacy",
     title: "Privacy Policy",
-    summary: "How Lifesound Productions handles personal information.",
+    summary: "How Lifesound Production handles personal information.",
     status: "outline",
     sections: [
       { heading: "Information collected", note: "This will explain what is collected and why." },
@@ -160,7 +160,7 @@ export const policies: Record<PolicyId, Policy> = {
       {
         heading: "Overview",
         paragraphs: [
-          "Lifesound Productions provides digital audio services including mixing, mastering, recording, and related music production services. Because these services are customized and delivered digitally, all payments are governed by the terms in this policy.",
+          "Lifesound Production provides digital audio services including mixing, mastering, recording, and related music production services. Because these services are customized and delivered digitally, all payments are governed by the terms in this policy.",
         ],
       },
       {
@@ -179,7 +179,7 @@ export const policies: Record<PolicyId, Policy> = {
         ],
         points: [
           {
-            text: "All preview/review files provided remain the intellectual property of Lifesound Productions and are not licensed for use.",
+            text: "All preview/review files provided remain the intellectual property of Lifesound Production and are not licensed for use.",
           },
           {
             text: "The client is strictly prohibited from using, distributing, publishing, uploading, or commercially exploiting any preview/review versions of the work.",
@@ -219,7 +219,7 @@ export const policies: Record<PolicyId, Policy> = {
       {
         heading: "Contact",
         paragraphs: [
-          "For any questions about this Refund and Cancellation Policy, please contact Lifesound Productions customer care using the contact information provided on our website.",
+          "For any questions about this Refund and Cancellation Policy, please contact Lifesound Production customer care using the contact information provided on our website.",
         ],
       },
     ],
