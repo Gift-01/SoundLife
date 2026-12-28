@@ -28,8 +28,8 @@ export function WorkShowcase() {
         
         </div>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:grid-rows-2 lg:gap-5">
-          <div className="reveal-image surface-charcoal relative isolate flex flex-col justify-between gap-8 overflow-hidden rounded-2xl p-6 sm:p-8 md:col-span-2 lg:row-span-2 lg:p-10">
+        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:grid-rows-2 lg:gap-5">
+          <div className="surface-charcoal relative isolate flex flex-col justify-between gap-8 overflow-hidden rounded-2xl p-6 sm:p-8 md:col-span-2 lg:row-span-2 lg:p-10">
             {atmosphere && (
               <>
                 <Image

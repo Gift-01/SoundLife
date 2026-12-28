@@ -8,7 +8,7 @@ export function CapabilityTicker() {
 	return (
 		<section
 			aria-labelledby="ticker-heading"
-			className="border-b bg-background py-10 md:py-12"
+			className="border-b bg-background section-y-sm"
 		>
 			<h2
 				id="ticker-heading"

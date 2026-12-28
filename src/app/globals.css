@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+
+:root {
+  --space-section: 4.5rem;
+  --space-section-sm: 2.5rem;
+}
+@media (width >= 48rem) {
+  :root {
+    --space-section: 6rem;
+    --space-section-sm: 3rem;
+  }
+}
+@media (width >= 64rem) {
+  :root {
+    --space-section: 7.5rem;
+    --space-section-sm: 3rem;
+  }
+}
+
 /* Keeps the dark: styles inside shadcn/ui components off. The site has one, light, theme. */
 @custom-variant dark (&:is(.dark, .dark *));
 
@@ -126,15 +144,14 @@
   text-transform: uppercase;
 }
 
-/* Vertical padding of a page section: 72px, 96px from tablet, 120px from desktop. */
+/* Vertical padding of a page section. The sizes are set at the top of this file. */
 @utility section-y {
-  padding-block: 4.5rem;
-  @media (width >= 48rem) {
-    padding-block: 6rem;
-  }
-  @media (width >= 64rem) {
-    padding-block: 7.5rem;
-  }
+  padding-block: var(--space-section);
+}
+
+/* Vertical padding of a thin strip between sections. The sizes are set at the top of this file. */
+@utility section-y-sm {
+  padding-block: var(--space-section-sm);
 }
 
 /* Soft Stone surface. Secondary text is set to a grey that still reads at 5:1 on stone. */
@@ -155,10 +172,7 @@
   color: var(--foreground);
 }
 
-/*
- * Rises into place once as it scrolls into view. Browsers without scroll-driven animations,
- * and visitors who prefer reduced motion, see the content immediately.
- */
+
 @utility reveal {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
